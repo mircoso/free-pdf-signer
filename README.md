@@ -15,13 +15,19 @@
 - **Copy and duplicate**: select a text or a signature and duplicate it, or copy it to another page with `Ctrl+C` / `Ctrl+V` (handy to initial every page).
 - **Multiple signatures**: save as many signatures as you need (yours, your initials, the company stamp…) and pick the right one each time.
 - **Save** a new PDF with text and signatures embedded. The original file is never modified.
-- **Private by design**: everything runs in your browser. No server, no tracking, no cookies.
+- **Private by design**: everything runs in your browser and your documents never leave your device. No cookies, no ads, no account.
 - **Works offline** and can be installed as an app (PWA).
 - **Automatic updates**: the app checks for a new version once a week and updates itself; *Check for updates* at the bottom of the window forces the check.
 - Interface in English, Italian, Spanish, French, German and Chinese.
 
 > **Note** – signatures are *visual* signatures (an image placed on the page, like signing on paper and scanning).
 > They are not certified/qualified digital signatures (PAdES, CAdES, smart card or SPID).
+
+## Privacy
+
+Your PDF files, their content, the text you type and your signatures stay on your device: they are never sent anywhere.
+
+The official site counts anonymous usage with [GoatCounter](https://www.goatcounter.com), an open source, privacy-friendly counter: how many times the app is opened (web page or installed app), installed, and how many times a PDF is saved. It uses no cookies and collects no personal data; nothing about your documents is included. Copies of the app hosted elsewhere, or run on your own computer, do not contact the counter at all. The code is in [`js/stats.js`](js/stats.js).
 
 ## Supported systems
 
@@ -97,7 +103,7 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 - **Copia e duplica**: seleziona un testo o una firma e duplicalo, oppure copialo su un'altra pagina con `Ctrl+C` / `Ctrl+V` (comodo per siglare ogni pagina).
 - **Più firme**: salva tutte le firme che ti servono (la tua, la sigla, il timbro aziendale…) e scegli quella giusta ogni volta.
 - **Salva** un nuovo PDF con testo e firme incorporati; il file originale non viene modificato.
-- **Privacy**: tutto avviene nel browser, nessun file viene caricato online.
+- **Privacy**: tutto avviene nel browser, nessun file viene caricato online. Il sito ufficiale conta in forma anonima aperture, installazioni e salvataggi con [GoatCounter](https://www.goatcounter.com): niente cookie, niente dati personali, nulla sui documenti.
 - **Aggiornamento automatico**: l'app cerca una nuova versione una volta a settimana e si aggiorna da sola; *Controlla aggiornamenti* in fondo alla finestra forza il controllo.
 - Interfaccia in italiano, inglese, spagnolo, francese, tedesco e cinese.
 - Con **Installa app** ottieni l'icona sul desktop o sulla schermata Home del telefono; su computer l'app installata compare in *Apri con* per i file PDF e può diventare l'app predefinita.

@@ -1,0 +1,32 @@
+// Free PDF Signer - Copyright (C) 2026 Mirco Solato - AGPL-3.0-or-later
+// Anonymous usage counter (GoatCounter): how many times the app is opened, installed and used.
+// No cookies, no personal data, and nothing about the documents: only the names listed below.
+// It runs on the official site only; other copies of the app never contact the counter.
+
+const ENDPOINT = 'https://free-pdf-signer.goatcounter.com/count';
+const OFFICIAL_HOST = 'mircoso.github.io';
+
+function send(path, title, isEvent) {
+  if (location.hostname !== OFFICIAL_HOST) return;
+  try {
+    const params = new URLSearchParams({
+      p: path,
+      t: title,
+      s: `${screen.width},${screen.height},${window.devicePixelRatio || 1}`,
+      rnd: Math.random().toString(36).slice(2, 7)
+    });
+    if (isEvent) params.set('e', 'true');
+    else if (document.referrer) params.set('r', document.referrer);
+    new Image().src = `${ENDPOINT}?${params}`;
+  } catch (e) { /* counting must never get in the way */ }
+}
+
+// One visit per opening; the installed app is counted separately from the browser.
+export function countVisit(installed) {
+  send(installed ? '/installed-app' : '/', installed ? 'Installed app' : 'Web page', false);
+}
+
+// name: 'install' (app installed) or 'save-pdf' (a PDF was saved).
+export function countEvent(name) {
+  send(name, name, true);
+}

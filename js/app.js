@@ -8,6 +8,7 @@
 import * as pdfjsLib from '../vendor/pdf.min.mjs';
 import { t, getLocale, initLangMenu } from './i18n.js';
 import { APP_VERSION, checkForUpdates, scheduleWeeklyCheck } from './update.js';
+import { countVisit, countEvent } from './stats.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.mjs', import.meta.url).href;
 
@@ -666,6 +667,7 @@ async function savePdf() {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     state.dirty = false;
+    countEvent('save-pdf');
     if (failedFields) toast(t('errFields').replace('{n}', failedFields), true);
     else toast(t('saved'));
   } catch (e) {
@@ -992,7 +994,10 @@ $('btnInstall').addEventListener('click', async () => {
   $('btnInstall').hidden = true;
 });
 
+countVisit(standalone);
+
 window.addEventListener('appinstalled', () => {
+  countEvent('install');
   $('btnInstall').hidden = true;
   // Where the system lets installed web apps open files, explain how to make this the PDF app.
   if ('launchQueue' in window) showInfo(t('assocTitle'), t('assocText'));
