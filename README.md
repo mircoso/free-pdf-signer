@@ -7,7 +7,7 @@
 **Use it now: <https://mircoso.github.io/free-pdf-signer/>**
 
 <p align="center">
-  <img src="docs/screenshot-fill-sign.jpg" alt="A PDF form filled in and signed with Free PDF Signer" width="720">
+  <img src="docs/demo.gif" alt="Demo: filling in a PDF form, adding the date and signing with Free PDF Signer" width="820">
 </p>
 <p align="center">
   <img src="docs/screenshot-start.jpg" alt="Start page of Free PDF Signer" width="470">
