@@ -384,3 +384,21 @@ a.btn { text-decoration: none; }
 @media (max-width: 760px) {
   .donate { top: 56px; bottom: auto; right: 8px; left: 8px; width: auto; }
 }
+
+/* presentation shown before a PDF is opened */
+.landing { max-width: 920px; margin: 26px auto 40px; padding: 0 16px; }
+body.has-doc .landing { display: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.card h2 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); line-height: 1.5; }
+.how-title { text-align: center; font-size: 18px; margin: 30px 0 12px; }
+.how { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 0; padding: 0; list-style: none; counter-reset: how; }
+.how li { counter-increment: how; display: flex; align-items: center; gap: 8px; }
+.how li::before {
+  content: counter(how);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); color: var(--brand-ink); font-weight: 700;
+}
+.empty { margin-top: 6vh; }

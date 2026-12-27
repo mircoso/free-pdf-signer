@@ -6,6 +6,15 @@
 
 **Use it now: <https://mircoso.github.io/free-pdf-signer/>**
 
+<p align="center">
+  <img src="docs/screenshot-fill-sign.jpg" alt="A PDF form filled in and signed with Free PDF Signer" width="720">
+</p>
+<p align="center">
+  <img src="docs/screenshot-start.jpg" alt="Start page of Free PDF Signer" width="470">
+  &nbsp;
+  <img src="docs/screenshot-phone.jpg" alt="Free PDF Signer on a phone" width="200">
+</p>
+
 ## Features
 
 - **Read** any PDF, with fast page rendering and zoom from 10% to 400%: buttons, two-finger pinch on phones and tablets, `Ctrl` + mouse wheel on computers.
