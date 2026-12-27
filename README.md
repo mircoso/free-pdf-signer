@@ -1,6 +1,6 @@
 # Free PDF Signer
 
-**Read, fill and sign PDF files for free.** Open source, no account, no upload: your documents never leave your device.
+**Free PDF reader and signer: read, fill and sign PDF files for free.** Open source, no account, no upload: your documents never leave your device.
 
 > 🇮🇹 **Leggi, compila e firma i PDF gratis.** Open source, senza account e senza caricare nulla online: i documenti restano sul tuo dispositivo. [Istruzioni in italiano](#italiano) più sotto.
 
