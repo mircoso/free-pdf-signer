@@ -61,7 +61,7 @@ Free PDF Signer is free and always will be. If it saved you time, you can offer 
 
 **[Donate with PayPal → paypal.me/MircoSolato](https://paypal.me/MircoSolato)**
 
-<a href="https://paypal.me/MircoSolato"><img src="docs/paypal-qr.png" alt="PayPal donation QR code" width="220"></a>
+<a href="https://paypal.me/MircoSolato"><img src="docs/paypal-qr.jpeg" alt="PayPal donation QR code" width="220"></a>
 
 ## Contributing
 
