@@ -12,6 +12,7 @@
 - **Fill forms**: PDF form fields (text boxes, check boxes, radio buttons, lists) can be filled in directly and are saved into the form.
 - **Add text**: click anywhere on the page to add text, check marks (✓) or today's date. Choose size and color, move things around.
 - **Sign**: draw your signature with mouse, finger or pen, type it, or import a picture of it (the white background is removed automatically).
+- **Copy and duplicate**: select a text or a signature and duplicate it, or copy it to another page with `Ctrl+C` / `Ctrl+V` (handy to initial every page).
 - **Multiple signatures**: save as many signatures as you need (yours, your initials, the company stamp…) and pick the right one each time.
 - **Save** a new PDF with text and signatures embedded. The original file is never modified.
 - **Private by design**: everything runs in your browser. No server, no tracking, no cookies.
@@ -41,7 +42,7 @@ To **install it as an app**, open the site and choose *Install app* (Chrome/Edge
 3. **Signature** → create a signature (draw, type or image) or pick a saved one, then click where it goes. Drag to move it, use the round handle to resize it.
 4. **Save PDF** → a signed copy is downloaded.
 
-Shortcuts: `Ctrl+O` open, `Ctrl+S` save, `Del` delete the selected element, `Esc` cancel.
+Shortcuts: `Ctrl+O` open, `Ctrl+S` save, `Ctrl+D` duplicate, `Ctrl+C` / `Ctrl+V` copy and paste, `Del` delete the selected element, `Esc` cancel.
 
 ## Run it on your computer
 
@@ -91,6 +92,7 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 - **Compila i moduli**: i campi modulo del PDF (caselle di testo, spunte, pulsanti di opzione, elenchi) si compilano direttamente e vengono salvati nel modulo.
 - **Aggiungi testo**: clicca sulla pagina per aggiungere testo, spunte (✓) o la data di oggi; scegli dimensione e colore e sposta gli elementi.
 - **Firma**: disegna la firma con mouse, dito o penna, scrivila oppure importa una foto (lo sfondo bianco viene rimosso).
+- **Copia e duplica**: seleziona un testo o una firma e duplicalo, oppure copialo su un'altra pagina con `Ctrl+C` / `Ctrl+V` (comodo per siglare ogni pagina).
 - **Più firme**: salva tutte le firme che ti servono (la tua, la sigla, il timbro aziendale…) e scegli quella giusta ogni volta.
 - **Salva** un nuovo PDF con testo e firme incorporati; il file originale non viene modificato.
 - **Privacy**: tutto avviene nel browser, nessun file viene caricato online.

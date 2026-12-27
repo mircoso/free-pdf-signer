@@ -468,6 +468,7 @@ function select(a) {
   if (state.selected && state.selected !== a) state.selected.el.classList.remove('selected');
   state.selected = a;
   $('btnDelete').disabled = !a;
+  $('btnDuplicate').disabled = !a;
   if (!a) return;
   a.el.classList.add('selected');
   if (a.type === 'text') {
@@ -482,6 +483,49 @@ function removeAnno(a) {
   state.annos = state.annos.filter(x => x !== a);
   if (state.selected === a) select(null);
   state.dirty = true;
+}
+
+// --- copy, paste, duplicate
+let clipboard = null;
+
+function copyAnno(a) {
+  if (!a) return;
+  if (a.editing) a.txt.blur();
+  clipboard = a.type === 'text'
+    ? { type: 'text', page: a.page, x: a.x, y: a.y, text: a.text, size: a.size, color: a.color }
+    : { type: 'image', page: a.page, x: a.x, y: a.y, w: a.w, h: a.h, dataUrl: a.dataUrl };
+}
+
+// The page that fills the middle of the window.
+function visiblePage() {
+  const view = viewer.getBoundingClientRect();
+  const mid = view.top + view.height / 2;
+  let best = null, bestDistance = Infinity;
+  for (const p of state.pages) {
+    const r = p.el.getBoundingClientRect();
+    const d = mid < r.top ? r.top - mid : mid > r.bottom ? mid - r.bottom : 0;
+    if (d < bestDistance) { best = p; bestDistance = d; }
+  }
+  return best;
+}
+
+// Pastes on the page in view: same position on another page, slightly shifted on the same one.
+function pasteAnno() {
+  if (!clipboard || !state.pdf || (clipboard.type === 'text' && !clipboard.text.trim())) return;
+  const data = { ...clipboard };
+  const p = visiblePage();
+  if (p && p.num !== data.page) data.page = p.num;
+  else { data.x += 12; data.y += 12; }
+  const a = addAnno(data);
+  setTool('select');
+  select(a);
+  copyAnno(a); // the next paste continues from this copy
+}
+
+function duplicateAnno() {
+  if (!state.selected) return;
+  copyAnno(state.selected);
+  pasteAnno();
 }
 
 function startEdit(a) {
@@ -862,6 +906,7 @@ $('btnSave').addEventListener('click', savePdf);
 $('btnClose').addEventListener('click', closePdf);
 $('btnSign').addEventListener('click', openSigDialog);
 $('btnDelete').addEventListener('click', () => removeAnno(state.selected));
+$('btnDuplicate').addEventListener('click', duplicateAnno);
 $('zoomIn').addEventListener('click', () => setZoom(1.2));
 $('zoomOut').addEventListener('click', () => setZoom(1 / 1.2));
 document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
@@ -898,6 +943,10 @@ document.addEventListener('keydown', e => {
   if ($('sigDialog').open) return;
   if ((e.key === 'Delete' || e.key === 'Backspace') && state.selected) { e.preventDefault(); removeAnno(state.selected); }
   if (e.key === 'Escape') { setTool('select'); select(null); }
+  const cmd = (e.ctrlKey || e.metaKey) && e.key.toLowerCase();
+  if (cmd === 'c' && state.selected) { e.preventDefault(); copyAnno(state.selected); }
+  if (cmd === 'v' && clipboard) { e.preventDefault(); pasteAnno(); }
+  if (cmd === 'd' && state.selected) { e.preventDefault(); duplicateAnno(); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); savePdf(); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); $('fileInput').click(); }
 });
