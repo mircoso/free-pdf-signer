@@ -29,41 +29,46 @@
     <div class="brand"><img src="icon.svg" alt="" width="26" height="26"><span>Free PDF Signer</span></div>
 
     <div class="group">
-      <button id="btnOpen" class="btn" data-i18n="open">Open PDF</button>
-      <button id="btnClose" class="btn needs-doc" data-i18n="close">Close PDF</button>
+      <button id="btnOpen" class="btn" data-i18n-title="open"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl" data-i18n="open">Open PDF</span></button>
       <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
     </div>
 
     <div class="group needs-doc">
-      <button id="toolSelect" class="btn tool active" data-tool="select" data-i18n="select">Select</button>
-      <button id="toolText" class="btn tool" data-tool="text" data-i18n="text">Text</button>
+      <button id="toolSelect" class="btn tool active" data-tool="select" data-i18n-title="select"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-2 6z"/></svg><span class="lbl" data-i18n="select">Select</span></button>
+      <button id="toolText" class="btn tool" data-tool="text" data-i18n-title="text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 5v14M9 19h6"/></svg><span class="lbl" data-i18n="text">Text</span></button>
       <button id="toolCheck" class="btn tool" data-tool="check" data-i18n-title="checkTitle" title="Check mark">✓</button>
-      <button id="toolDate" class="btn tool" data-tool="date" data-i18n="date">Date</button>
-      <button id="btnSign" class="btn accent" data-i18n="sign">Signature</button>
+      <button id="toolDate" class="btn tool" data-tool="date" data-i18n-title="date"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lbl" data-i18n="date">Date</span></button>
+      <button id="btnSign" class="btn accent" data-i18n-title="sign"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span class="lbl" data-i18n="sign">Signature</span></button>
     </div>
 
-    <div class="group needs-doc">
+    <div class="group needs-doc props">
       <label class="field"><span data-i18n="size">Size</span>
         <input id="fontSize" type="number" min="6" max="96" value="12">
       </label>
       <input id="fontColor" type="color" value="#000000" data-i18n-title="color" title="Color">
-      <button id="btnDuplicate" class="btn" disabled data-i18n="duplicate" data-i18n-title="duplicateTitle">Duplicate</button>
-      <button id="btnDelete" class="btn danger" disabled data-i18n="delete">Delete</button>
+      <button id="btnDuplicate" class="btn" disabled data-i18n-title="duplicateTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg><span class="lbl" data-i18n="duplicate">Duplicate</span></button>
+      <button id="btnDelete" class="btn danger" disabled data-i18n-title="delete"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lbl" data-i18n="delete">Delete</span></button>
     </div>
 
-    <div class="group needs-doc">
-      <button id="zoomOut" class="btn" aria-label="Zoom out">−</button>
-      <span id="zoomLabel" class="zoom">125%</span>
-      <button id="zoomIn" class="btn" aria-label="Zoom in">+</button>
-    </div>
-
-    <div class="group right">
-      <button id="btnSave" class="btn primary needs-doc" data-i18n="save">Save PDF</button>
+    <div class="more-panel" id="morePanel">
+      <button id="btnClose" class="btn needs-doc" data-i18n-title="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl" data-i18n="close">Close PDF</span></button>
+      <div class="group needs-doc">
+        <button id="zoomOut" class="btn" aria-label="Zoom out">−</button>
+        <span id="zoomLabel" class="zoom">125%</span>
+        <button id="zoomIn" class="btn" aria-label="Zoom in">+</button>
+      </div>
       <button id="btnInstall" class="btn" hidden data-i18n="install">Install app</button>
       <div class="lang">
         <button id="btnLang" class="btn lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-title="language" title="Language"></button>
         <div id="langMenu" class="lang-menu" role="listbox" hidden></div>
       </div>
+      <button id="btnUpdate2" class="btn mobile-only" type="button" data-i18n="updCheck">Check for updates</button>
+      <a class="btn mobile-only" href="https://paypal.me/MircoSolato" target="_blank" rel="noopener" data-i18n="donate">♥ Donate</a>
+    </div>
+
+    <div class="group right">
+      <button id="btnSave" class="btn primary needs-doc" data-i18n-title="save"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="lbl" data-i18n="save">Save PDF</span></button>
+      <button id="btnMore" class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg></button>
     </div>
   </header>
 

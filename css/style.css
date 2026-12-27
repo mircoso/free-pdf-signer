@@ -301,3 +301,66 @@ select.ff { padding: 0; }
 input.ff[type=checkbox], input.ff[type=radio] { padding: 0; accent-color: #1c2430; cursor: pointer; }
 
 .info-text { white-space: pre-line; line-height: 1.6; margin: 14px 0 4px; }
+
+/* toolbar icons: used on small screens, where labels are hidden */
+.ico { display: none; width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#btnMore { display: none; }
+.more-panel { display: contents; }
+.mobile-only { display: none; }
+a.btn { text-decoration: none; }
+
+@media (max-width: 760px) {
+  .brand { display: none; }
+  .toolbar { position: relative; flex-wrap: nowrap; gap: 4px; padding: 5px 6px; }
+  .group { gap: 4px; }
+  .toolbar .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 8px; }
+  .toolbar .ico { display: block; }
+  .toolbar .lbl { display: none; }
+  #btnMore { display: inline-flex; }
+
+  /* less used commands live in a menu */
+  .more-panel {
+    display: none;
+    position: absolute;
+    right: 6px;
+    top: calc(100% + 4px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 200px;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+    z-index: 20;
+  }
+  .more-panel.open { display: flex; }
+  .more-panel .btn { justify-content: flex-start; gap: 8px; }
+  .more-panel .lbl { display: inline; }
+  .toolbar .more-panel .mobile-only { display: inline-flex; }
+  .more-panel .group { justify-content: space-between; }
+  .more-panel .lang-btn { width: 100%; }
+  .more-panel .lang-menu { left: 0; right: 0; }
+
+  /* commands for the selected element appear at the bottom, within thumb reach */
+  .toolbar .props {
+    display: none;
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .3);
+    z-index: 15;
+  }
+  body.has-selection .toolbar .props { display: flex; }
+
+  .footer { display: none; }
+  .hint { padding: 5px 8px; font-size: 13px; }
+}

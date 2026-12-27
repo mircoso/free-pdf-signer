@@ -470,6 +470,7 @@ function select(a) {
   state.selected = a;
   $('btnDelete').disabled = !a;
   $('btnDuplicate').disabled = !a;
+  document.body.classList.toggle('has-selection', !!a);
   if (!a) return;
   a.el.classList.add('selected');
   if (a.type === 'text') {
@@ -905,6 +906,15 @@ $('btnOpen').addEventListener('click', () => $('fileInput').click());
 $('btnOpen2').addEventListener('click', () => $('fileInput').click());
 $('fileInput').addEventListener('change', e => { openFile(e.target.files[0]); e.target.value = ''; });
 $('btnSave').addEventListener('click', savePdf);
+// Small screens: the less used commands are in a menu opened by the "more" button.
+$('btnMore').addEventListener('click', e => {
+  e.stopPropagation();
+  const open = $('morePanel').classList.toggle('open');
+  $('btnMore').setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', e => {
+  if (!$('morePanel').contains(e.target)) $('morePanel').classList.remove('open');
+});
 $('btnClose').addEventListener('click', closePdf);
 $('btnSign').addEventListener('click', openSigDialog);
 $('btnDelete').addEventListener('click', () => removeAnno(state.selected));
@@ -1032,6 +1042,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 const updateOptions = { isDirty: () => state.dirty, notify: toast };
 $('appVersion').textContent = 'v' + APP_VERSION;
 $('btnUpdate').addEventListener('click', () => checkForUpdates({ ...updateOptions, manual: true }));
+$('btnUpdate2').addEventListener('click', () => checkForUpdates({ ...updateOptions, manual: true }));
 scheduleWeeklyCheck(updateOptions);
 
 // Small hook used by automated checks.
