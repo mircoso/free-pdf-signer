@@ -27,7 +27,7 @@
 
 Your PDF files, their content, the text you type and your signatures stay on your device: they are never sent anywhere.
 
-The official site counts anonymous usage with [GoatCounter](https://www.goatcounter.com), an open source, privacy-friendly counter: how many times the app is opened (web page or installed app), installed, and how many times a PDF is saved. It uses no cookies and collects no personal data; nothing about your documents is included. Copies of the app hosted elsewhere, or run on your own computer, do not contact the counter at all. The code is in [`js/stats.js`](js/stats.js).
+The official site counts anonymous usage with [GoatCounter](https://www.goatcounter.com), an open source, privacy-friendly counter: how many times the app is opened (web page or installed app), installed, how many times a PDF is saved, and how many times the donation link is clicked. It uses no cookies and collects no personal data; nothing about your documents is included. Copies of the app hosted elsewhere, or run on your own computer, do not contact the counter at all. The code is in [`js/stats.js`](js/stats.js).
 
 ## Supported systems
 
@@ -67,7 +67,7 @@ Opening `index.html` directly with a double click does not work, because browser
 
 ## Support the project ♥
 
-Free PDF Signer is free and always will be. If it saved you time, you can offer me a coffee:
+Free PDF Signer is free and always will be, with no advertising. After saving a PDF the app may show a small donation invite, once a day at most, that can be switched off for good. If it saved you time, you can offer me a coffee:
 
 **[Donate with PayPal → paypal.me/MircoSolato](https://paypal.me/MircoSolato)**
 

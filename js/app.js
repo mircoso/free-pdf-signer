@@ -713,6 +713,7 @@ async function savePdf() {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     state.dirty = false;
     countEvent('save-pdf');
+    inviteToDonate();
     if (failedFields) toast(t('errFields').replace('{n}', failedFields), true);
     else toast(t('saved'));
   } catch (e) {
@@ -720,6 +721,36 @@ async function savePdf() {
     toast(t('errSave'), true);
   }
 }
+
+// ---------------------------------------------------------------- donation invite
+
+// Shown after a PDF has been saved, once a day at most, and never again if the user says so.
+const DONATE_OFF = 'fps.donateOff';
+const DONATE_LAST = 'fps.donateLast';
+let donateTimer = 0;
+
+function hideDonate() {
+  clearTimeout(donateTimer);
+  $('donate').hidden = true;
+}
+
+function inviteToDonate() {
+  try {
+    if (localStorage.getItem(DONATE_OFF)) return;
+    if (Date.now() - (Number(localStorage.getItem(DONATE_LAST)) || 0) < 24 * 60 * 60 * 1000) return;
+    localStorage.setItem(DONATE_LAST, String(Date.now()));
+  } catch (e) { return; }
+  $('donate').hidden = false;
+  clearTimeout(donateTimer);
+  donateTimer = setTimeout(hideDonate, 20000);
+}
+
+$('donateClose').addEventListener('click', hideDonate);
+$('donateNever').addEventListener('click', () => {
+  try { localStorage.setItem(DONATE_OFF, '1'); } catch (e) { /* ignore */ }
+  hideDonate();
+});
+$('donateLink').addEventListener('click', () => { countEvent('donate-click'); hideDonate(); });
 
 // ---------------------------------------------------------------- signatures
 

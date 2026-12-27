@@ -364,3 +364,23 @@ a.btn { text-decoration: none; }
   .footer { display: none; }
   .hint { padding: 5px 8px; font-size: 13px; }
 }
+
+/* donation invite: small, never covers the middle of the page */
+.donate {
+  position: fixed;
+  right: 16px;
+  bottom: 48px;
+  width: min(340px, calc(100vw - 16px));
+  padding: 14px 16px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .3);
+  z-index: 40;
+}
+.donate p { margin: 0 26px 0 0; line-height: 1.45; }
+.donate-x { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 4px 6px; }
+@media (max-width: 760px) {
+  .donate { top: 56px; bottom: auto; right: 8px; left: 8px; width: auto; }
+}
