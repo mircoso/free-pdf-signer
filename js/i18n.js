@@ -4,6 +4,7 @@ const STRINGS = {
   en: {
     open: 'Open PDF', select: 'Select', text: 'Text', date: 'Date', sign: 'Signature',
     checkTitle: 'Check mark', size: 'Size', color: 'Color', delete: 'Delete', save: 'Save PDF',
+    language: 'Language',
     emptyTitle: 'Fill and sign your PDF',
     emptyText: 'Drop a PDF here or choose a file. Everything happens on your device: nothing is uploaded.',
     choose: 'Choose a PDF', privacy: 'Your files never leave this device.', donate: '♥ Donate',
@@ -21,9 +22,10 @@ const STRINGS = {
     errNotPdf: 'Please choose a PDF file.',
     errSigEmpty: 'The signature is empty.',
     errStorage: 'The signature could not be stored in this browser.',
+    errFields: 'PDF saved, but {n} form field(s) could not be written.',
     saved: 'PDF saved.', sigStored: 'Signature saved.', signature: 'Signature',
     confirmDelSig: 'Delete this signature?', unsaved: 'You have unsaved changes. Open another file anyway?',
-    signedSuffix: '-signed',
+    signedSuffix: '-signed', close: 'Close PDF', unsavedClose: 'You have unsaved changes. Close the PDF anyway?',
     updCheck: 'Check for updates', updNone: 'You have the latest version ({v}).',
     updOffline: 'Could not check for updates. Are you offline?',
     updApplying: 'Updating to version {v}…',
@@ -34,6 +36,7 @@ const STRINGS = {
   it: {
     open: 'Apri PDF', select: 'Seleziona', text: 'Testo', date: 'Data', sign: 'Firma',
     checkTitle: 'Segno di spunta', size: 'Dim.', color: 'Colore', delete: 'Elimina', save: 'Salva PDF',
+    language: 'Lingua',
     emptyTitle: 'Compila e firma il tuo PDF',
     emptyText: 'Trascina qui un PDF o scegli un file. Tutto avviene sul tuo dispositivo: nulla viene caricato online.',
     choose: 'Scegli un PDF', privacy: 'I tuoi file non lasciano mai questo dispositivo.', donate: '♥ Dona',
@@ -51,40 +54,229 @@ const STRINGS = {
     errNotPdf: 'Scegli un file PDF.',
     errSigEmpty: 'La firma è vuota.',
     errStorage: 'Impossibile salvare la firma in questo browser.',
+    errFields: 'PDF salvato, ma {n} campi del modulo non sono stati scritti.',
     saved: 'PDF salvato.', sigStored: 'Firma salvata.', signature: 'Firma',
     confirmDelSig: 'Eliminare questa firma?', unsaved: 'Ci sono modifiche non salvate. Aprire comunque un altro file?',
-    signedSuffix: '-firmato',
+    signedSuffix: '-firmato', close: 'Chiudi PDF', unsavedClose: 'Ci sono modifiche non salvate. Chiudere comunque il PDF?',
     updCheck: 'Controlla aggiornamenti', updNone: 'Hai già l\'ultima versione ({v}).',
     updOffline: 'Impossibile controllare gli aggiornamenti. Sei offline?',
     updApplying: 'Aggiornamento alla versione {v}…',
     updReady: 'La versione {v} è pronta: salva il lavoro e ricarica la pagina.',
     updManual: 'È disponibile una nuova versione: chiudi e riapri l\'app per ottenerla.',
     updGithub: 'La versione {v} è disponibile su github.com/mircoso/free-pdf-signer.'
+  },
+  es: {
+    open: 'Abrir PDF', select: 'Seleccionar', text: 'Texto', date: 'Fecha', sign: 'Firma',
+    checkTitle: 'Marca de verificación', size: 'Tamaño', color: 'Color', delete: 'Eliminar', save: 'Guardar PDF',
+    language: 'Idioma',
+    emptyTitle: 'Rellena y firma tu PDF',
+    emptyText: 'Arrastra aquí un PDF o elige un archivo. Todo ocurre en tu dispositivo: no se sube nada.',
+    choose: 'Elegir un PDF', privacy: 'Tus archivos nunca salen de este dispositivo.', donate: '♥ Donar',
+    sigTitle: 'Firmas', sigSaved: 'Tus firmas', sigNone: 'Aún no hay firmas guardadas. Crea una abajo.',
+    sigNew: 'Nueva firma', sigDraw: 'Dibujar', sigType: 'Escribir', sigImage: 'Imagen',
+    black: 'Negro', blue: 'Azul', clear: 'Borrar', style: 'Estilo', typePlaceholder: 'Tu nombre',
+    removeBg: 'Quitar fondo blanco', sigNamePlaceholder: 'Nombre (opcional)', sigSave: 'Guardar firma',
+    sigNote: 'Las firmas se guardan solo en este navegador. Son firmas visuales, no firmas digitales certificadas.',
+    hintText: 'Haz clic en la página donde quieras añadir texto.',
+    hintCheck: 'Haz clic en la página donde quieras la marca.',
+    hintDate: 'Haz clic en la página donde quieras la fecha.',
+    hintPlace: 'Haz clic en la página donde quieras colocar la firma.',
+    errOpen: 'No se pudo abrir este PDF (dañado o protegido con contraseña).',
+    errSave: 'No se pudo guardar este PDF (puede estar cifrado).',
+    errNotPdf: 'Elige un archivo PDF.',
+    errSigEmpty: 'La firma está vacía.',
+    errStorage: 'No se pudo guardar la firma en este navegador.',
+    errFields: 'PDF guardado, pero {n} campos del formulario no se pudieron escribir.',
+    saved: 'PDF guardado.', sigStored: 'Firma guardada.', signature: 'Firma',
+    confirmDelSig: '¿Eliminar esta firma?', unsaved: 'Hay cambios sin guardar. ¿Abrir otro archivo de todos modos?',
+    signedSuffix: '-firmado', close: 'Cerrar PDF', unsavedClose: 'Hay cambios sin guardar. ¿Cerrar el PDF de todos modos?',
+    updCheck: 'Buscar actualizaciones', updNone: 'Ya tienes la última versión ({v}).',
+    updOffline: 'No se pudieron buscar actualizaciones. ¿Estás sin conexión?',
+    updApplying: 'Actualizando a la versión {v}…',
+    updReady: 'La versión {v} está lista: guarda tu trabajo y recarga la página.',
+    updManual: 'Hay una nueva versión disponible: cierra y vuelve a abrir la aplicación.',
+    updGithub: 'La versión {v} está disponible en github.com/mircoso/free-pdf-signer.'
+  },
+  fr: {
+    open: 'Ouvrir un PDF', select: 'Sélectionner', text: 'Texte', date: 'Date', sign: 'Signature',
+    checkTitle: 'Coche', size: 'Taille', color: 'Couleur', delete: 'Supprimer', save: 'Enregistrer le PDF',
+    language: 'Langue',
+    emptyTitle: 'Remplissez et signez votre PDF',
+    emptyText: 'Déposez un PDF ici ou choisissez un fichier. Tout se passe sur votre appareil : rien n\'est envoyé en ligne.',
+    choose: 'Choisir un PDF', privacy: 'Vos fichiers ne quittent jamais cet appareil.', donate: '♥ Faire un don',
+    sigTitle: 'Signatures', sigSaved: 'Vos signatures', sigNone: 'Aucune signature enregistrée. Créez-en une ci-dessous.',
+    sigNew: 'Nouvelle signature', sigDraw: 'Dessiner', sigType: 'Écrire', sigImage: 'Image',
+    black: 'Noir', blue: 'Bleu', clear: 'Effacer', style: 'Style', typePlaceholder: 'Votre nom',
+    removeBg: 'Supprimer le fond blanc', sigNamePlaceholder: 'Nom (facultatif)', sigSave: 'Enregistrer la signature',
+    sigNote: 'Les signatures sont enregistrées uniquement dans ce navigateur. Ce sont des signatures visuelles, pas des signatures numériques certifiées.',
+    hintText: 'Cliquez sur la page à l\'endroit où ajouter du texte.',
+    hintCheck: 'Cliquez sur la page à l\'endroit où placer la coche.',
+    hintDate: 'Cliquez sur la page à l\'endroit où insérer la date.',
+    hintPlace: 'Cliquez sur la page à l\'endroit où placer la signature.',
+    errOpen: 'Impossible d\'ouvrir ce PDF (endommagé ou protégé par mot de passe).',
+    errSave: 'Impossible d\'enregistrer ce PDF (il est peut-être chiffré).',
+    errNotPdf: 'Veuillez choisir un fichier PDF.',
+    errSigEmpty: 'La signature est vide.',
+    errStorage: 'Impossible d\'enregistrer la signature dans ce navigateur.',
+    errFields: 'PDF enregistré, mais {n} champs du formulaire n\'ont pas pu être écrits.',
+    saved: 'PDF enregistré.', sigStored: 'Signature enregistrée.', signature: 'Signature',
+    confirmDelSig: 'Supprimer cette signature ?', unsaved: 'Des modifications ne sont pas enregistrées. Ouvrir quand même un autre fichier ?',
+    signedSuffix: '-signe', close: 'Fermer le PDF', unsavedClose: 'Des modifications ne sont pas enregistrées. Fermer quand même le PDF ?',
+    updCheck: 'Rechercher des mises à jour', updNone: 'Vous avez la dernière version ({v}).',
+    updOffline: 'Impossible de rechercher des mises à jour. Êtes-vous hors ligne ?',
+    updApplying: 'Mise à jour vers la version {v}…',
+    updReady: 'La version {v} est prête : enregistrez votre travail et rechargez la page.',
+    updManual: 'Une nouvelle version est disponible : fermez et rouvrez l\'application.',
+    updGithub: 'La version {v} est disponible sur github.com/mircoso/free-pdf-signer.'
+  },
+  de: {
+    open: 'PDF öffnen', select: 'Auswählen', text: 'Text', date: 'Datum', sign: 'Unterschrift',
+    checkTitle: 'Häkchen', size: 'Größe', color: 'Farbe', delete: 'Löschen', save: 'PDF speichern',
+    language: 'Sprache',
+    emptyTitle: 'PDF ausfüllen und unterschreiben',
+    emptyText: 'Ziehen Sie ein PDF hierher oder wählen Sie eine Datei. Alles geschieht auf Ihrem Gerät: Es wird nichts hochgeladen.',
+    choose: 'PDF auswählen', privacy: 'Ihre Dateien verlassen dieses Gerät nie.', donate: '♥ Spenden',
+    sigTitle: 'Unterschriften', sigSaved: 'Ihre Unterschriften', sigNone: 'Noch keine Unterschrift gespeichert. Erstellen Sie unten eine.',
+    sigNew: 'Neue Unterschrift', sigDraw: 'Zeichnen', sigType: 'Tippen', sigImage: 'Bild',
+    black: 'Schwarz', blue: 'Blau', clear: 'Leeren', style: 'Stil', typePlaceholder: 'Ihr Name',
+    removeBg: 'Weißen Hintergrund entfernen', sigNamePlaceholder: 'Name (optional)', sigSave: 'Unterschrift speichern',
+    sigNote: 'Unterschriften werden nur in diesem Browser gespeichert. Es sind sichtbare Unterschriften, keine zertifizierten digitalen Signaturen.',
+    hintText: 'Klicken Sie auf die Stelle der Seite, an der Text eingefügt werden soll.',
+    hintCheck: 'Klicken Sie auf die Stelle der Seite, an der das Häkchen stehen soll.',
+    hintDate: 'Klicken Sie auf die Stelle der Seite, an der das Datum stehen soll.',
+    hintPlace: 'Klicken Sie auf die Stelle der Seite, an der die Unterschrift stehen soll.',
+    errOpen: 'Dieses PDF konnte nicht geöffnet werden (beschädigt oder passwortgeschützt).',
+    errSave: 'Dieses PDF konnte nicht gespeichert werden (möglicherweise verschlüsselt).',
+    errNotPdf: 'Bitte wählen Sie eine PDF-Datei.',
+    errSigEmpty: 'Die Unterschrift ist leer.',
+    errStorage: 'Die Unterschrift konnte in diesem Browser nicht gespeichert werden.',
+    errFields: 'PDF gespeichert, aber {n} Formularfelder konnten nicht geschrieben werden.',
+    saved: 'PDF gespeichert.', sigStored: 'Unterschrift gespeichert.', signature: 'Unterschrift',
+    confirmDelSig: 'Diese Unterschrift löschen?', unsaved: 'Es gibt ungespeicherte Änderungen. Trotzdem eine andere Datei öffnen?',
+    signedSuffix: '-unterschrieben', close: 'PDF schließen', unsavedClose: 'Es gibt ungespeicherte Änderungen. PDF trotzdem schließen?',
+    updCheck: 'Nach Updates suchen', updNone: 'Sie haben die neueste Version ({v}).',
+    updOffline: 'Die Suche nach Updates ist fehlgeschlagen. Sind Sie offline?',
+    updApplying: 'Aktualisierung auf Version {v}…',
+    updReady: 'Version {v} ist bereit: Speichern Sie Ihre Arbeit und laden Sie die Seite neu.',
+    updManual: 'Eine neue Version ist verfügbar: Schließen und öffnen Sie die App erneut.',
+    updGithub: 'Version {v} ist auf github.com/mircoso/free-pdf-signer verfügbar.'
+  },
+  zh: {
+    open: '打开 PDF', select: '选择', text: '文本', date: '日期', sign: '签名',
+    checkTitle: '勾号', size: '字号', color: '颜色', delete: '删除', save: '保存 PDF',
+    language: '语言',
+    emptyTitle: '填写并签署您的 PDF',
+    emptyText: '将 PDF 拖到此处或选择文件。所有操作都在您的设备上完成,不会上传任何内容。',
+    choose: '选择 PDF', privacy: '您的文件不会离开此设备。', donate: '♥ 捐赠',
+    sigTitle: '签名', sigSaved: '您的签名', sigNone: '尚未保存签名。请在下方创建。',
+    sigNew: '新建签名', sigDraw: '手写', sigType: '输入', sigImage: '图片',
+    black: '黑色', blue: '蓝色', clear: '清除', style: '样式', typePlaceholder: '您的姓名',
+    removeBg: '去除白色背景', sigNamePlaceholder: '名称(可选)', sigSave: '保存签名',
+    sigNote: '签名仅保存在此浏览器中。它们是图形签名,不是经过认证的数字签名。',
+    hintText: '点击页面上要添加文本的位置。',
+    hintCheck: '点击页面上要添加勾号的位置。',
+    hintDate: '点击页面上要插入日期的位置。',
+    hintPlace: '点击页面上要放置签名的位置。',
+    errOpen: '无法打开此 PDF(文件已损坏或受密码保护)。',
+    errSave: '无法保存此 PDF(可能已加密)。',
+    errNotPdf: '请选择 PDF 文件。',
+    errSigEmpty: '签名为空。',
+    errStorage: '无法在此浏览器中保存签名。',
+    errFields: 'PDF 已保存,但有 {n} 个表单字段未能写入。',
+    saved: 'PDF 已保存。', sigStored: '签名已保存。', signature: '签名',
+    confirmDelSig: '删除此签名?', unsaved: '有未保存的更改。仍要打开其他文件吗?',
+    signedSuffix: '-已签名', close: '关闭 PDF', unsavedClose: '有未保存的更改。仍要关闭 PDF 吗?',
+    updCheck: '检查更新', updNone: '您已使用最新版本({v})。',
+    updOffline: '无法检查更新。您是否处于离线状态?',
+    updApplying: '正在更新到版本 {v}…',
+    updReady: '版本 {v} 已就绪:请保存您的工作并重新加载页面。',
+    updManual: '有新版本可用:请关闭并重新打开应用。',
+    updGithub: '版本 {v} 已在 github.com/mircoso/free-pdf-signer 发布。'
   }
 };
 
+function star(cx, cy, r) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = Math.PI * (i / 5 - 0.5), k = i % 2 ? r * 0.382 : r;
+    pts.push((cx + k * Math.cos(a)).toFixed(2) + ',' + (cy + k * Math.sin(a)).toFixed(2));
+  }
+  return `<polygon points="${pts.join(' ')}" fill="#ffde00"/>`;
+}
+const svg = (box, body) => `<svg class="flag" viewBox="0 0 ${box}" aria-hidden="true">${body}</svg>`;
+const bars = (a, b, c) => svg('3 2', `<rect width="1" height="2" fill="${a}"/><rect x="1" width="1" height="2" fill="${b}"/><rect x="2" width="1" height="2" fill="${c}"/>`);
+
+// Flags are drawn as SVG because Windows has no flag emoji.
+const LANGS = [
+  { code: 'en', name: 'English', locale: undefined, flag: svg('60 40',
+    '<rect width="60" height="40" fill="#012169"/><path d="M0,0 60,40M60,0 0,40" stroke="#fff" stroke-width="8"/>' +
+    '<path d="M0,0 60,40M60,0 0,40" stroke="#c8102e" stroke-width="3"/><path d="M30,0v40M0,20h60" stroke="#fff" stroke-width="13"/>' +
+    '<path d="M30,0v40M0,20h60" stroke="#c8102e" stroke-width="8"/>') },
+  { code: 'it', name: 'Italiano', locale: 'it-IT', flag: bars('#009246', '#fff', '#ce2b37') },
+  { code: 'es', name: 'Español', locale: 'es-ES', flag: svg('3 2',
+    '<rect width="3" height="2" fill="#aa151b"/><rect y="0.5" width="3" height="1" fill="#f1bf00"/>') },
+  { code: 'fr', name: 'Français', locale: 'fr-FR', flag: bars('#0055a4', '#fff', '#ef4135') },
+  { code: 'de', name: 'Deutsch', locale: 'de-DE', flag: svg('3 2',
+    '<rect width="3" height="2" fill="#000"/><rect y="0.667" width="3" height="1.333" fill="#dd0000"/><rect y="1.333" width="3" height="0.667" fill="#ffce00"/>') },
+  { code: 'zh', name: '中文', locale: 'zh-CN', flag: svg('30 20',
+    '<rect width="30" height="20" fill="#ee1c25"/>' + star(5, 5, 3) + star(10, 2, 1) + star(12, 4, 1) + star(12, 7, 1) + star(10, 9, 1)) }
+];
+
 const LANG_KEY = 'fps.lang';
-let lang = 'en';
+let lang = '';
 try { lang = localStorage.getItem(LANG_KEY) || ''; } catch (e) { lang = ''; }
-if (!STRINGS[lang]) lang = (navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en';
+if (!STRINGS[lang]) {
+  const wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'])
+    .map(l => String(l).toLowerCase().slice(0, 2));
+  lang = wanted.find(l => STRINGS[l]) || 'en';
+}
 
 export function t(key) {
   return STRINGS[lang][key] || STRINGS.en[key] || key;
 }
 
-export function getLang() { return lang; }
+export function getLocale() {
+  return LANGS.find(l => l.code === lang).locale;
+}
 
 export function applyI18n() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  const current = LANGS.find(l => l.code === lang);
   const btn = document.getElementById('btnLang');
-  if (btn) btn.textContent = lang === 'it' ? 'EN' : 'IT';
+  if (btn) btn.innerHTML = `${current.flag}<span>${current.code.toUpperCase()}</span><span class="caret">▾</span>`;
+  document.querySelectorAll('#langMenu [data-lang]').forEach(el => el.setAttribute('aria-selected', String(el.dataset.lang === lang)));
 }
 
-export function toggleLang() {
-  lang = lang === 'it' ? 'en' : 'it';
-  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+// Builds the language drop-down; onChange runs after the interface has been translated.
+export function initLangMenu(onChange) {
+  const btn = document.getElementById('btnLang');
+  const menu = document.getElementById('langMenu');
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  for (const l of LANGS) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'lang-item';
+    item.dataset.lang = l.code;
+    item.setAttribute('role', 'option');
+    item.innerHTML = `${l.flag}<span>${l.name}</span>`;
+    item.addEventListener('click', () => {
+      lang = l.code;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+      close();
+      applyI18n();
+      if (onChange) onChange();
+    });
+    menu.append(item);
+  }
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden;
+    btn.setAttribute('aria-expanded', String(!menu.hidden));
+  });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   applyI18n();
 }

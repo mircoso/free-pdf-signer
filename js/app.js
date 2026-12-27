@@ -6,7 +6,7 @@
 // of the License, or (at your option) any later version. See the LICENSE file.
 
 import * as pdfjsLib from '../vendor/pdf.min.mjs';
-import { t, applyI18n, toggleLang, getLang } from './i18n.js';
+import { t, getLocale, initLangMenu } from './i18n.js';
 import { APP_VERSION, checkForUpdates, scheduleWeeklyCheck } from './update.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.mjs', import.meta.url).href;
@@ -27,7 +27,10 @@ const state = {
   selected: null,
   tool: 'select',
   pendingSig: null,
-  dirty: false
+  dirty: false,
+  fields: [],              // form widgets of the PDF, shown as HTML controls
+  formValues: new Map(),   // field name -> value
+  formDirty: new Set()     // names of the fields changed by the user
 };
 
 const viewer = $('viewer');
@@ -76,6 +79,9 @@ async function openFile(file) {
   state.annos = [];
   state.selected = null;
   state.dirty = false;
+  state.fields = [];
+  state.formValues = new Map();
+  state.formDirty = new Set();
   state.pages = [];
   pagesEl.textContent = '';
   if (observer) observer.disconnect();
@@ -102,6 +108,7 @@ async function openFile(file) {
     const p = { num: i, page, vp1, el, canvas, overlay, task: null, renderedScale: 0, visible: false };
     overlay.addEventListener('click', e => onOverlayClick(e, p));
     state.pages.push(p);
+    await buildFields(p);
   }
   const first = state.pages[0];
   if (first) state.scale = clamp((viewer.clientWidth - 40) / first.vp1.width, 0.5, 1.5);
@@ -110,6 +117,26 @@ async function openFile(file) {
   setTool('select');
   layout();
   viewer.scrollTop = 0;
+}
+
+function closePdf() {
+  if (!state.pdf) return;
+  if (state.dirty && !confirm(t('unsavedClose'))) return;
+  if (observer) observer.disconnect();
+  state.pdf.destroy();
+  state.pdf = null;
+  state.bytes = null;
+  state.pages = [];
+  state.annos = [];
+  state.fields = [];
+  state.formValues = new Map();
+  state.formDirty = new Set();
+  state.dirty = false;
+  pagesEl.textContent = '';
+  select(null);
+  setTool('select');
+  document.body.classList.remove('has-doc');
+  document.title = 'Free PDF Signer';
 }
 
 function layout() {
@@ -121,6 +148,7 @@ function layout() {
     observer.observe(p.el);
   }
   for (const a of state.annos) position(a);
+  for (const f of state.fields) positionField(f);
 }
 
 async function renderPage(p) {
@@ -136,7 +164,12 @@ async function renderPage(p) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.floor(vp.width);
   canvas.height = Math.floor(vp.height);
-  const task = p.page.render({ canvasContext: canvas.getContext('2d'), viewport: vp });
+  const task = p.page.render({
+    canvasContext: canvas.getContext('2d'),
+    viewport: vp,
+    // Form fields are drawn as HTML controls on top of the page, not on the canvas.
+    annotationMode: pdfjsLib.AnnotationMode.ENABLE_FORMS
+  });
   p.task = task;
   try { await task.promise; } catch (e) { return; }
   if (p.task !== task) return;
@@ -150,6 +183,160 @@ function setZoom(factor) {
   if (!state.pdf) return;
   state.scale = clamp(state.scale * factor, 0.4, 4);
   layout();
+}
+
+// ---------------------------------------------------------------- form fields
+
+// Reads the form widgets of a page and shows each one as an editable HTML control.
+async function buildFields(p) {
+  let annots = [];
+  try { annots = await p.page.getAnnotations({ intent: 'display' }); } catch (e) { return; }
+  const layer = document.createElement('div');
+  layer.className = 'form-layer';
+  p.overlay.append(layer);
+
+  for (const d of annots) {
+    if (d.subtype !== 'Widget' || d.hidden || !d.fieldName || !d.rect) continue;
+    const name = d.fieldName;
+    let el, kind, initial;
+    if (d.fieldType === 'Tx') {
+      kind = 'text';
+      el = document.createElement(d.multiLine ? 'textarea' : 'input');
+      if (!d.multiLine) el.type = 'text';
+      if (d.maxLen > 0) el.maxLength = d.maxLen;
+      initial = typeof d.fieldValue === 'string' ? d.fieldValue : '';
+    } else if (d.fieldType === 'Btn' && d.checkBox) {
+      kind = 'check';
+      el = document.createElement('input');
+      el.type = 'checkbox';
+      initial = !!d.fieldValue && d.fieldValue !== 'Off';
+    } else if (d.fieldType === 'Btn' && d.radioButton) {
+      kind = 'radio';
+      el = document.createElement('input');
+      el.type = 'radio';
+      el.name = 'ff-' + name;
+      el.value = d.buttonValue;
+      initial = d.fieldValue && d.fieldValue !== 'Off' ? d.fieldValue : null;
+    } else if (d.fieldType === 'Ch') {
+      kind = 'choice';
+      el = document.createElement('select');
+      el.multiple = !!d.multiSelect;
+      if (!d.combo) el.size = 2;
+      const options = d.options || [];
+      if (d.combo) el.append(new Option('', ''));
+      for (const o of options) el.append(new Option(o.displayValue, o.displayValue));
+      const raw = [].concat(d.fieldValue || []);
+      initial = raw.map(v => (options.find(o => o.exportValue === v || o.displayValue === v) || {}).displayValue)
+        .filter(v => v !== undefined);
+    } else {
+      continue; // push buttons and signature fields are left as they are
+    }
+    el.classList.add('ff');
+    el.disabled = !!d.readOnly;
+    el.title = d.alternativeText || name;
+    el.setAttribute('aria-label', d.alternativeText || name);
+
+    const [x1, y1, x2, y2] = p.vp1.convertToViewportRectangle(d.rect);
+    const h = Math.abs(y2 - y1);
+    const declared = d.defaultAppearanceData && d.defaultAppearanceData.fontSize;
+    const field = {
+      name, kind, el, page: p.num,
+      x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h,
+      multiLine: !!d.multiLine,
+      // Some PDFs declare no size (automatic) or one that cannot fit the box: fall back to a readable one.
+      fontSize: d.multiLine
+        ? (declared && declared <= 14 ? declared : 10)
+        : (declared && declared <= h * 0.85 ? declared : clamp(h * 0.62, 6, 12))
+    };
+    if (!state.formValues.has(name)) state.formValues.set(name, initial);
+    const read = () => {
+      if (kind === 'text') return el.value;
+      if (kind === 'check') return el.checked;
+      if (kind === 'radio') return el.value;
+      return Array.from(el.selectedOptions).map(o => o.value).filter(v => v !== '');
+    };
+    el.addEventListener(kind === 'text' ? 'input' : 'change', () => {
+      state.formValues.set(name, read());
+      state.formDirty.add(name);
+      state.dirty = true;
+      // The same field can appear more than once in a document: keep the copies aligned.
+      for (const other of state.fields) if (other.name === name && other !== field) showFieldValue(other);
+    });
+    layer.append(el);
+    state.fields.push(field);
+    showFieldValue(field);
+    positionField(field);
+  }
+}
+
+function showFieldValue(f) {
+  const v = state.formValues.get(f.name);
+  if (f.kind === 'text') f.el.value = v || '';
+  else if (f.kind === 'check') f.el.checked = !!v;
+  else if (f.kind === 'radio') f.el.checked = v === f.el.value;
+  else for (const o of f.el.options) o.selected = (v || []).includes(o.value);
+}
+
+function positionField(f) {
+  const s = state.scale;
+  f.el.style.left = f.x * s + 'px';
+  f.el.style.top = f.y * s + 'px';
+  f.el.style.width = f.w * s + 'px';
+  f.el.style.height = f.h * s + 'px';
+  f.el.style.fontSize = f.fontSize * s + 'px';
+}
+
+// Writes the changed values into the real form fields of the PDF, so the result stays
+// an editable form. Returns how many fields could not be written.
+async function applyFormValues(doc, font, drawImage) {
+  if (!state.formDirty.size) return 0;
+  const L = window.PDFLib;
+  let failed = 0;
+  let form;
+  try { form = doc.getForm(); } catch (e) { return state.formDirty.size; }
+  for (const name of state.formDirty) {
+    const v = state.formValues.get(name);
+    try {
+      const field = form.getField(name);
+      if (field instanceof L.PDFTextField) {
+        let encodable = true;
+        try { font.encodeText(String(v || '').replace(/[\n\r\t]/g, '')); } catch (e) { encodable = false; }
+        if (encodable) { field.setText(v || undefined); continue; }
+        // Characters the standard PDF font cannot write: empty the field and paint the text over it.
+        field.setText(undefined);
+        for (const f of state.fields) {
+          if (f.name !== name) continue;
+          const k = 4;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.ceil(f.w * k);
+          canvas.height = Math.ceil(f.h * k);
+          const ctx = canvas.getContext('2d');
+          ctx.font = `${f.fontSize * k}px Helvetica, Arial, sans-serif`;
+          ctx.fillStyle = '#000';
+          const lines = String(v).split('\n');
+          const top = f.multiLine ? f.fontSize * 1.1 : f.h / 2 + f.fontSize * 0.35;
+          lines.forEach((line, i) => ctx.fillText(line, 2 * k, (top + i * f.fontSize * 1.15) * k));
+          await drawImage(f, canvas.toDataURL('image/png'), f.w, f.h);
+        }
+      } else if (field instanceof L.PDFCheckBox) {
+        if (v) field.check(); else field.uncheck();
+      } else if (field instanceof L.PDFRadioGroup) {
+        if (!v) { field.clear(); continue; }
+        // The viewer reports the internal state name of the chosen button, the writer wants its label.
+        const options = field.getOptions();
+        const states = field.acroField.getOnValues().map(n => n.decodeText());
+        field.select(options.includes(v) ? v : options[states.indexOf(v)]);
+      } else if (field instanceof L.PDFDropdown || field instanceof L.PDFOptionList) {
+        if (v && v.length) field.select(v); else field.clear();
+      } else {
+        failed++;
+      }
+    } catch (e) {
+      console.warn('Form field not written:', name, e);
+      failed++;
+    }
+  }
+  return failed;
 }
 
 // ---------------------------------------------------------------- tools
@@ -174,15 +361,15 @@ function onOverlayClick(e, p) {
   const color = $('fontColor').value;
 
   if (state.tool === 'text') {
+    // The text tool stays active, so several texts can be added one after the other.
     const a = addAnno({ type: 'text', page: p.num, x, y: y - size * 0.6, text: '', size, color });
-    setTool('select');
     select(a);
     startEdit(a);
   } else if (state.tool === 'check' || state.tool === 'date') {
     const isCheck = state.tool === 'check';
-    const text = isCheck ? '✓' : new Date().toLocaleDateString(getLang() === 'it' ? 'it-IT' : undefined);
+    const text = isCheck ? '✓' : new Date().toLocaleDateString(getLocale());
     const a = addAnno({ type: 'text', page: p.num, x: x - (isCheck ? size * 0.4 : 0), y: y - size * 0.6, text, size, color });
-    setTool('select');
+    if (!isCheck) setTool('select'); // check marks can be repeated too, the date is placed once
     select(a);
   } else if (state.tool === 'place' && state.pendingSig) {
     const sig = state.pendingSig;
@@ -400,6 +587,8 @@ async function savePdf() {
       });
     };
 
+    const failedFields = await applyFormValues(doc, font, drawImage);
+
     for (const a of state.annos) {
       const p = state.pages[a.page - 1];
       if (a.type === 'image') { await drawImage(a, a.dataUrl, a.w, a.h); continue; }
@@ -433,7 +622,8 @@ async function savePdf() {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     state.dirty = false;
-    toast(t('saved'));
+    if (failedFields) toast(t('errFields').replace('{n}', failedFields), true);
+    else toast(t('saved'));
   } catch (e) {
     console.error(e);
     toast(t('errSave'), true);
@@ -663,17 +853,17 @@ function saveSignature() {
 
 // ---------------------------------------------------------------- wiring
 
-applyI18n();
+initLangMenu(() => { setTool(state.tool, state.pendingSig); renderSigList(); });
 
 $('btnOpen').addEventListener('click', () => $('fileInput').click());
 $('btnOpen2').addEventListener('click', () => $('fileInput').click());
 $('fileInput').addEventListener('change', e => { openFile(e.target.files[0]); e.target.value = ''; });
 $('btnSave').addEventListener('click', savePdf);
+$('btnClose').addEventListener('click', closePdf);
 $('btnSign').addEventListener('click', openSigDialog);
 $('btnDelete').addEventListener('click', () => removeAnno(state.selected));
 $('zoomIn').addEventListener('click', () => setZoom(1.2));
 $('zoomOut').addEventListener('click', () => setZoom(1 / 1.2));
-$('btnLang').addEventListener('click', () => { toggleLang(); setTool(state.tool, state.pendingSig); renderSigList(); });
 document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
 
 $('fontSize').addEventListener('input', e => {
@@ -721,14 +911,14 @@ viewer.addEventListener('drop', e => {
 });
 
 window.addEventListener('beforeunload', e => {
-  if (state.dirty && state.annos.length) { e.preventDefault(); e.returnValue = ''; }
+  if (state.dirty) { e.preventDefault(); e.returnValue = ''; }
 });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
 }
 
-const updateOptions = { isDirty: () => state.dirty && state.annos.length > 0, notify: toast };
+const updateOptions = { isDirty: () => state.dirty, notify: toast };
 $('appVersion').textContent = 'v' + APP_VERSION;
 $('btnUpdate').addEventListener('click', () => checkForUpdates({ ...updateOptions, manual: true }));
 scheduleWeeklyCheck(updateOptions);

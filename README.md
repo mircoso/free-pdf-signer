@@ -9,14 +9,15 @@
 ## Features
 
 - **Read** any PDF, with zoom and fast page rendering.
-- **Fill**: click anywhere on the page to add text, check marks (✓) or today's date. Choose size and color, move things around.
+- **Fill forms**: PDF form fields (text boxes, check boxes, radio buttons, lists) can be filled in directly and are saved into the form.
+- **Add text**: click anywhere on the page to add text, check marks (✓) or today's date. Choose size and color, move things around.
 - **Sign**: draw your signature with mouse, finger or pen, type it, or import a picture of it (the white background is removed automatically).
 - **Multiple signatures**: save as many signatures as you need (yours, your initials, the company stamp…) and pick the right one each time.
 - **Save** a new PDF with text and signatures embedded. The original file is never modified.
 - **Private by design**: everything runs in your browser. No server, no tracking, no cookies.
 - **Works offline** and can be installed as an app (PWA).
 - **Automatic updates**: the app checks for a new version once a week and updates itself; *Check for updates* at the bottom of the window forces the check.
-- English and Italian interface.
+- Interface in English, Italian, Spanish, French, German and Chinese.
 
 > **Note** – signatures are *visual* signatures (an image placed on the page, like signing on paper and scanning).
 > They are not certified/qualified digital signatures (PAdES, CAdES, smart card or SPID).
@@ -87,12 +88,14 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 **Usalo subito: <https://mircoso.github.io/free-pdf-signer/>**
 
 - **Leggi** qualsiasi PDF, con zoom.
-- **Compila**: clicca sulla pagina per aggiungere testo, spunte (✓) o la data di oggi; scegli dimensione e colore e sposta gli elementi.
+- **Compila i moduli**: i campi modulo del PDF (caselle di testo, spunte, pulsanti di opzione, elenchi) si compilano direttamente e vengono salvati nel modulo.
+- **Aggiungi testo**: clicca sulla pagina per aggiungere testo, spunte (✓) o la data di oggi; scegli dimensione e colore e sposta gli elementi.
 - **Firma**: disegna la firma con mouse, dito o penna, scrivila oppure importa una foto (lo sfondo bianco viene rimosso).
 - **Più firme**: salva tutte le firme che ti servono (la tua, la sigla, il timbro aziendale…) e scegli quella giusta ogni volta.
 - **Salva** un nuovo PDF con testo e firme incorporati; il file originale non viene modificato.
 - **Privacy**: tutto avviene nel browser, nessun file viene caricato online.
 - **Aggiornamento automatico**: l'app cerca una nuova versione una volta a settimana e si aggiorna da sola; *Controlla aggiornamenti* in fondo alla finestra forza il controllo.
+- Interfaccia in italiano, inglese, spagnolo, francese, tedesco e cinese.
 - Funziona **offline**, si può installare come app e gira su Windows, macOS, Linux, Android, iPhone e iPad.
 
 > Le firme sono firme *grafiche* (un'immagine sulla pagina), non firme digitali certificate o qualificate (PAdES, CAdES, smart card, SPID).
