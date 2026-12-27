@@ -15,6 +15,7 @@
 - **Save** a new PDF with text and signatures embedded. The original file is never modified.
 - **Private by design**: everything runs in your browser. No server, no tracking, no cookies.
 - **Works offline** and can be installed as an app (PWA).
+- **Automatic updates**: the app checks for a new version once a week and updates itself; *Check for updates* at the bottom of the window forces the check.
 - English and Italian interface.
 
 > **Note** – signatures are *visual* signatures (an image placed on the page, like signing on paper and scanning).
@@ -65,6 +66,7 @@ Free PDF Signer is free and always will be. If it saved you time, you can offer 
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome: open an [issue](https://github.com/mircoso/free-pdf-signer/issues).
+To publish a new release, change the version number in `version.json` and in `js/update.js`: installed copies pick it up at their next check.
 The code is plain HTML, CSS and JavaScript (`index.html`, `css/`, `js/`), with no framework and no build tools.
 
 ## License
@@ -90,6 +92,7 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 - **Più firme**: salva tutte le firme che ti servono (la tua, la sigla, il timbro aziendale…) e scegli quella giusta ogni volta.
 - **Salva** un nuovo PDF con testo e firme incorporati; il file originale non viene modificato.
 - **Privacy**: tutto avviene nel browser, nessun file viene caricato online.
+- **Aggiornamento automatico**: l'app cerca una nuova versione una volta a settimana e si aggiorna da sola; *Controlla aggiornamenti* in fondo alla finestra forza il controllo.
 - Funziona **offline**, si può installare come app e gira su Windows, macOS, Linux, Android, iPhone e iPad.
 
 > Le firme sono firme *grafiche* (un'immagine sulla pagina), non firme digitali certificate o qualificate (PAdES, CAdES, smart card, SPID).

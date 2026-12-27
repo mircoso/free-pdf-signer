@@ -23,7 +23,13 @@ const STRINGS = {
     errStorage: 'The signature could not be stored in this browser.',
     saved: 'PDF saved.', sigStored: 'Signature saved.', signature: 'Signature',
     confirmDelSig: 'Delete this signature?', unsaved: 'You have unsaved changes. Open another file anyway?',
-    signedSuffix: '-signed'
+    signedSuffix: '-signed',
+    updCheck: 'Check for updates', updNone: 'You have the latest version ({v}).',
+    updOffline: 'Could not check for updates. Are you offline?',
+    updApplying: 'Updating to version {v}…',
+    updReady: 'Version {v} is ready: save your work and reload the page.',
+    updManual: 'A new version is available: close and reopen the app to get it.',
+    updGithub: 'Version {v} is available on github.com/mircoso/free-pdf-signer.'
   },
   it: {
     open: 'Apri PDF', select: 'Seleziona', text: 'Testo', date: 'Data', sign: 'Firma',
@@ -47,7 +53,13 @@ const STRINGS = {
     errStorage: 'Impossibile salvare la firma in questo browser.',
     saved: 'PDF salvato.', sigStored: 'Firma salvata.', signature: 'Firma',
     confirmDelSig: 'Eliminare questa firma?', unsaved: 'Ci sono modifiche non salvate. Aprire comunque un altro file?',
-    signedSuffix: '-firmato'
+    signedSuffix: '-firmato',
+    updCheck: 'Controlla aggiornamenti', updNone: 'Hai già l\'ultima versione ({v}).',
+    updOffline: 'Impossibile controllare gli aggiornamenti. Sei offline?',
+    updApplying: 'Aggiornamento alla versione {v}…',
+    updReady: 'La versione {v} è pronta: salva il lavoro e ricarica la pagina.',
+    updManual: 'È disponibile una nuova versione: chiudi e riapri l\'app per ottenerla.',
+    updGithub: 'La versione {v} è disponibile su github.com/mircoso/free-pdf-signer.'
   }
 };
 

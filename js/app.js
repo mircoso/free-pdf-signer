@@ -7,6 +7,7 @@
 
 import * as pdfjsLib from '../vendor/pdf.min.mjs';
 import { t, applyI18n, toggleLang, getLang } from './i18n.js';
+import { APP_VERSION, checkForUpdates, scheduleWeeklyCheck } from './update.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.mjs', import.meta.url).href;
 
@@ -43,7 +44,7 @@ function toast(msg, isError) {
   el.classList.toggle('error', !!isError);
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, isError ? 6000 : 2500);
+  toastTimer = setTimeout(() => { el.hidden = true; }, isError ? 6000 : 4000);
 }
 
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -726,6 +727,11 @@ window.addEventListener('beforeunload', e => {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
 }
+
+const updateOptions = { isDirty: () => state.dirty && state.annos.length > 0, notify: toast };
+$('appVersion').textContent = 'v' + APP_VERSION;
+$('btnUpdate').addEventListener('click', () => checkForUpdates({ ...updateOptions, manual: true }));
+scheduleWeeklyCheck(updateOptions);
 
 // Small hook used by automated checks.
 window.__fps = { state, openFile, savePdf };
