@@ -1,8 +1,9 @@
 // Free PDF Signer - Copyright (C) 2026 Mirco Solato - AGPL-3.0-or-later
 // Network first, cache as offline fallback: the app keeps working without a connection.
-const CACHE = 'fps-v2';
+const CACHE = 'fps-v3';
+const SHARED = 'fps-shared'; // holds a PDF shared to the app until the page picks it up
 const ASSETS = [
-  './', 'index.html', 'css/style.css', 'js/app.js', 'js/i18n.js', 'js/update.js', 'icon.svg', 'manifest.webmanifest',
+  './', 'index.html', 'css/style.css', 'js/app.js', 'js/i18n.js', 'js/update.js', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'manifest.webmanifest',
   'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs', 'vendor/pdf-lib.min.js'
 ];
 
@@ -13,7 +14,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== SHARED).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -21,6 +22,21 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
+  if (req.method === 'POST' && url.pathname.endsWith('/share-target')) {
+    e.respondWith((async () => {
+      try {
+        const file = (await req.formData()).get('pdf');
+        if (file) {
+          const cache = await caches.open(SHARED);
+          await cache.put('shared-pdf', new Response(file, {
+            headers: { 'Content-Type': 'application/pdf', 'X-Name': encodeURIComponent(file.name || 'document.pdf') }
+          }));
+        }
+      } catch (err) { /* open the app anyway */ }
+      return Response.redirect('./?shared=1', 303);
+    })());
+    return;
+  }
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/version.json')) return; // the update check must always reach the network
   e.respondWith(

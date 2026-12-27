@@ -19,6 +19,9 @@
   <meta name="theme-color" content="#1f4e8c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PDF Signer">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -56,6 +59,7 @@
 
     <div class="group right">
       <button id="btnSave" class="btn primary needs-doc" data-i18n="save">Save PDF</button>
+      <button id="btnInstall" class="btn" hidden data-i18n="install">Install app</button>
       <div class="lang">
         <button id="btnLang" class="btn lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-title="language" title="Language"></button>
         <div id="langMenu" class="lang-menu" role="listbox" hidden></div>
@@ -145,6 +149,12 @@
       <button id="sigSave" class="btn primary" data-i18n="sigSave">Save signature</button>
     </div>
     <p class="muted small" data-i18n="sigNote">Signatures are stored only in this browser. They are visual signatures, not certified digital signatures.</p>
+  </dialog>
+
+  <dialog id="infoDialog" class="dialog">
+    <h2 id="infoTitle"></h2>
+    <p id="infoText" class="info-text"></p>
+    <form method="dialog" class="row end"><button class="btn primary" data-i18n="ok">OK</button></form>
   </dialog>
 
   <div id="toast" class="toast" hidden></div>

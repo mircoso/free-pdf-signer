@@ -963,6 +963,63 @@ window.addEventListener('beforeunload', e => {
   if (state.dirty) { e.preventDefault(); e.returnValue = ''; }
 });
 
+// ---------------------------------------------------------------- install and file association
+
+function showInfo(title, text) {
+  $('infoTitle').textContent = title;
+  $('infoText').textContent = text;
+  $('infoDialog').showModal();
+}
+
+const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let installEvent = null;
+
+// Chrome, Edge and Android tell us when the app can be installed; iOS has no such signal.
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installEvent = e;
+  $('btnInstall').hidden = false;
+});
+if (isIos && !standalone) $('btnInstall').hidden = false;
+
+$('btnInstall').addEventListener('click', async () => {
+  if (!installEvent) { showInfo(t('installTitle'), t('installIos')); return; }
+  installEvent.prompt();
+  await installEvent.userChoice;
+  installEvent = null;
+  $('btnInstall').hidden = true;
+});
+
+window.addEventListener('appinstalled', () => {
+  $('btnInstall').hidden = true;
+  // Where the system lets installed web apps open files, explain how to make this the PDF app.
+  if ('launchQueue' in window) showInfo(t('assocTitle'), t('assocText'));
+});
+
+// A PDF opened from the file manager with "Open with" arrives here.
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async params => {
+    if (params.files && params.files.length) openFile(await params.files[0].getFile());
+  });
+}
+
+// A PDF shared to the app on Android is parked by the service worker and collected here.
+if (new URLSearchParams(location.search).has('shared') && window.caches) {
+  (async () => {
+    try {
+      const cache = await caches.open('fps-shared');
+      const res = await cache.match('shared-pdf');
+      history.replaceState(null, '', location.pathname);
+      if (!res) return;
+      const name = decodeURIComponent(res.headers.get('X-Name') || 'document.pdf');
+      await cache.delete('shared-pdf');
+      openFile(new File([await res.blob()], name, { type: 'application/pdf' }));
+    } catch (e) { console.error(e); }
+  })();
+}
+
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is optional */ });
 }

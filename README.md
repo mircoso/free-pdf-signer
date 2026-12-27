@@ -33,7 +33,9 @@ Free PDF Signer is a web app, so it runs wherever a modern browser runs:
 | Android | Chrome, Firefox, Samsung Internet |
 | iPhone / iPad | Safari and any other browser |
 
-To **install it as an app**, open the site and choose *Install app* (Chrome/Edge address bar) or *Share → Add to Home Screen* (iOS/Android). After the first visit it also works without a connection.
+To **install it as an app**, open the site and press **Install app** in the toolbar (Windows, macOS, Linux, Android), or on iPhone/iPad use *Share → Add to Home Screen* in Safari. You get an icon on the desktop or home screen, and after the first visit the app also works without a connection.
+
+Once installed on a computer (Chrome or Edge), Free PDF Signer appears in the *Open with* menu of PDF files and can be chosen as the default PDF app. On Android you can send it a PDF from any app with *Share*.
 
 ## How to use
 
@@ -98,6 +100,7 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 - **Privacy**: tutto avviene nel browser, nessun file viene caricato online.
 - **Aggiornamento automatico**: l'app cerca una nuova versione una volta a settimana e si aggiorna da sola; *Controlla aggiornamenti* in fondo alla finestra forza il controllo.
 - Interfaccia in italiano, inglese, spagnolo, francese, tedesco e cinese.
+- Con **Installa app** ottieni l'icona sul desktop o sulla schermata Home del telefono; su computer l'app installata compare in *Apri con* per i file PDF e può diventare l'app predefinita.
 - Funziona **offline**, si può installare come app e gira su Windows, macOS, Linux, Android, iPhone e iPad.
 
 > Le firme sono firme *grafiche* (un'immagine sulla pagina), non firme digitali certificate o qualificate (PAdES, CAdES, smart card, SPID).

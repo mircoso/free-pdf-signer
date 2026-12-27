@@ -299,3 +299,5 @@ select.ff { padding: 0; }
 .ff:focus { outline: none; border-color: var(--sel); background: rgba(255, 255, 255, .92); }
 .ff:disabled { background: rgba(120, 120, 120, .12); }
 input.ff[type=checkbox], input.ff[type=radio] { padding: 0; accent-color: #1c2430; cursor: pointer; }
+
+.info-text { white-space: pre-line; line-height: 1.6; margin: 14px 0 4px; }
