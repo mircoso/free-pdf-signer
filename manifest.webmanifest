@@ -1,0 +1,13 @@
+{
+  "name": "Free PDF Signer",
+  "short_name": "PDF Signer",
+  "description": "Free and open source tool to read, fill and sign PDF files. Works offline, nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9ecf1",
+  "theme_color": "#1f4e8c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
