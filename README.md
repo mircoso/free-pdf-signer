@@ -8,7 +8,7 @@
 
 ## Features
 
-- **Read** any PDF, with zoom and fast page rendering.
+- **Read** any PDF, with fast page rendering and zoom from 10% to 400%: buttons, two-finger pinch on phones and tablets, `Ctrl` + mouse wheel on computers.
 - **Fill forms**: PDF form fields (text boxes, check boxes, radio buttons, lists) can be filled in directly and are saved into the form.
 - **Add text**: click anywhere on the page to add text, check marks (✓) or today's date. Choose size and color, move things around.
 - **Sign**: draw your signature with mouse, finger or pen, type it, or import a picture of it (the white background is removed automatically).

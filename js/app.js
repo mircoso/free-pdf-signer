@@ -17,6 +17,8 @@ const LINE_HEIGHT = 1.2;      // must match .anno.text in the stylesheet
 const BASELINE = 0.946;       // baseline offset of the first line, in font sizes (Helvetica/Arial)
 const SIG_KEY = 'fps.signatures';
 const SIG_DEFAULT_WIDTH = 160; // PDF points
+const MIN_ZOOM = 0.1;
+const MAX_ZOOM = 4;
 
 const state = {
   pdf: null,
@@ -182,9 +184,51 @@ async function renderPage(p) {
 
 function setZoom(factor) {
   if (!state.pdf) return;
-  state.scale = clamp(state.scale * factor, 0.4, 4);
+  // Keep the same point of the document in the middle of the window while zooming.
+  const fx = (viewer.scrollLeft + viewer.clientWidth / 2) / viewer.scrollWidth;
+  const fy = (viewer.scrollTop + viewer.clientHeight / 2) / viewer.scrollHeight;
+  state.scale = clamp(state.scale * factor, MIN_ZOOM, MAX_ZOOM);
   layout();
+  viewer.scrollLeft = fx * viewer.scrollWidth - viewer.clientWidth / 2;
+  viewer.scrollTop = fy * viewer.scrollHeight - viewer.clientHeight / 2;
 }
+
+// Pinch with two fingers (phones, tablets) and Ctrl + wheel or trackpad pinch (computers).
+let pinch = null;
+const fingerDistance = touches => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+
+viewer.addEventListener('touchstart', e => {
+  if (e.touches.length !== 2 || !state.pdf) return;
+  const rect = pagesEl.getBoundingClientRect();
+  const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+  const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+  pinch = { start: fingerDistance(e.touches), ratio: 1 };
+  pagesEl.style.transformOrigin = mx + 'px ' + my + 'px';
+}, { passive: true });
+
+viewer.addEventListener('touchmove', e => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault(); // stop the browser from zooming the whole page
+  pinch.ratio = clamp(fingerDistance(e.touches) / pinch.start, MIN_ZOOM / state.scale, MAX_ZOOM / state.scale);
+  pagesEl.style.transform = 'scale(' + pinch.ratio + ')'; // cheap preview, pages are redrawn at the end
+}, { passive: false });
+
+const endPinch = e => {
+  if (!pinch || e.touches.length >= 2) return;
+  const ratio = pinch.ratio;
+  pinch = null;
+  pagesEl.style.transform = '';
+  pagesEl.style.transformOrigin = '';
+  if (Math.abs(ratio - 1) > 0.02) setZoom(ratio);
+};
+viewer.addEventListener('touchend', endPinch);
+viewer.addEventListener('touchcancel', endPinch);
+
+viewer.addEventListener('wheel', e => {
+  if (!e.ctrlKey || !state.pdf) return;
+  e.preventDefault();
+  setZoom(e.deltaY < 0 ? 1.1 : 1 / 1.1);
+}, { passive: false });
 
 // ---------------------------------------------------------------- form fields
 
