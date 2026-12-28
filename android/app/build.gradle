@@ -19,11 +19,11 @@ android {
 
     defaultConfig {
         applicationId 'io.github.mircoso.freepdfsigner'
-        minSdk 23
+        minSdk 24
         targetSdk 36
         // Raise versionCode at every upload to Google Play.
         versionCode 1
-        versionName '1.7.0'
+        versionName '1.8.0'
     }
 
     signingConfigs {
