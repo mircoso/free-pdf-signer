@@ -3,7 +3,7 @@
 // When releasing, change the version here and in version.json.
 import { t } from './i18n.js';
 
-export const APP_VERSION = '1.7.1';
+export const APP_VERSION = '1.8.0';
 
 const OFFICIAL = 'https://mircoso.github.io/free-pdf-signer/';
 const WEEK = 7 * 24 * 60 * 60 * 1000;

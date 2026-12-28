@@ -656,12 +656,12 @@ function rasterizeText(a) {
   return { dataUrl: canvas.toDataURL('image/png'), w, h };
 }
 
-async function savePdf() {
-  if (!state.pdf) return;
+// Builds the final PDF (original pages + form values + everything added) and returns its bytes.
+async function buildPdf() {
   const active = document.activeElement;
   if (active && active.isContentEditable) active.blur();
   const { PDFDocument, StandardFonts, rgb, degrees } = window.PDFLib;
-  try {
+  {
     const doc = await PDFDocument.load(state.bytes);
     const font = await doc.embedFont(StandardFonts.Helvetica);
     const images = new Map();
@@ -702,7 +702,14 @@ async function savePdf() {
       });
     }
 
-    const out = await doc.save();
+    return { out: await doc.save(), failedFields };
+  }
+}
+
+async function savePdf() {
+  if (!state.pdf) return;
+  try {
+    const { out, failedFields } = await buildPdf();
     const url = URL.createObjectURL(new Blob([out], { type: 'application/pdf' }));
     const link = document.createElement('a');
     link.href = url;
@@ -721,6 +728,71 @@ async function savePdf() {
     toast(t('errSave'), true);
   }
 }
+
+// ---------------------------------------------------------------- print
+
+// The pages are printed as images of the final PDF, so that what comes out of the printer
+// is exactly what "Save PDF" would write, on every browser (phones included).
+let printing = false;
+
+function clearPrint() {
+  const root = $('printRoot');
+  root.querySelectorAll('img').forEach(img => URL.revokeObjectURL(img.src));
+  root.textContent = '';
+  document.body.classList.remove('printing');
+}
+
+async function printPdf() {
+  if (!state.pdf || printing) return;
+  printing = true;
+  toast(t('printPrep'));
+  let pdf;
+  try {
+    const { out } = await buildPdf();
+    pdf = await pdfjsLib.getDocument({ data: out }).promise;
+    clearPrint();
+    const root = $('printRoot');
+    // Sharper for short documents, lighter on memory for long ones.
+    const scale = pdf.numPages > 40 ? 1.5 : pdf.numPages > 12 ? 2 : 2.5;
+    let landscape = false;
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      const vp = page.getViewport({ scale });
+      if (n === 1) landscape = vp.width > vp.height;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: vp, intent: 'print' }).promise;
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+      canvas.width = canvas.height = 0;
+      const img = new Image();
+      img.src = URL.createObjectURL(blob);
+      await img.decode();
+      const sheet = document.createElement('div');
+      sheet.className = 'print-page';
+      sheet.append(img);
+      root.append(sheet);
+    }
+    $('printPageStyle').textContent = '@page { margin: 0; size: ' + (landscape ? 'landscape' : 'portrait') + '; }';
+    document.body.classList.add('printing');
+    $('toast').hidden = true;
+    countEvent('print-pdf');
+    window.print();
+  } catch (e) {
+    console.error(e);
+    clearPrint();
+    toast(t('errPrint'), true);
+  } finally {
+    if (pdf) pdf.destroy();
+    printing = false;
+  }
+}
+
+// Some browsers return from print() before the dialog closes: free the images only afterwards.
+window.addEventListener('afterprint', () => setTimeout(clearPrint, 500));
 
 // ---------------------------------------------------------------- donation invite
 
@@ -981,6 +1053,7 @@ $('btnOpen').addEventListener('click', () => $('fileInput').click());
 $('btnOpen2').addEventListener('click', () => $('fileInput').click());
 $('fileInput').addEventListener('change', e => { openFile(e.target.files[0]); e.target.value = ''; });
 $('btnSave').addEventListener('click', savePdf);
+$('btnPrint').addEventListener('click', printPdf);
 // Small screens: the less used commands are in a menu opened by the "more" button.
 $('btnMore').addEventListener('click', e => {
   e.stopPropagation();
@@ -1035,6 +1108,7 @@ document.addEventListener('keydown', e => {
   if (cmd === 'v' && clipboard) { e.preventDefault(); pasteAnno(); }
   if (cmd === 'd' && state.selected) { e.preventDefault(); duplicateAnno(); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); savePdf(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p' && state.pdf) { e.preventDefault(); printPdf(); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); $('fileInput').click(); }
 });
 
