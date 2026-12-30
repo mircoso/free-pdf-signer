@@ -91,7 +91,7 @@ The code is plain HTML, CSS and JavaScript (`index.html`, `css/`, `js/`), with n
 
 ## License
 
-Copyright © 2026 Mirco Solato.
+Copyright © 2026 [Mirco Solato](https://mircoso.com/).
 
 Free PDF Signer is free software released under the **[GNU Affero General Public License v3.0](LICENSE)** or later.
 In short: you can use, study, share and modify it freely, but if you distribute it or offer a modified version as an online service, you must publish your source code under the same license and keep the copyright notices. It cannot be turned into a closed-source product.
