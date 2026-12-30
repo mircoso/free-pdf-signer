@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mircoso.github.io/free-pdf-signer/sitemap.xml
+Sitemap: https://free-pdf-signer.mircoso.com/sitemap.xml

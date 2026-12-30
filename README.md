@@ -4,7 +4,7 @@
 
 > 🇮🇹 **Leggi, compila e firma i PDF gratis.** Open source, senza account e senza caricare nulla online: i documenti restano sul tuo dispositivo. [Istruzioni in italiano](#italiano) più sotto.
 
-**Use it now: <https://mircoso.github.io/free-pdf-signer/>**
+**Use it now: <https://free-pdf-signer.mircoso.com/>**
 
 <p align="center">
   <img src="docs/demo.gif" alt="Demo: filling in a PDF form, adding the date and signing with Free PDF Signer" width="820">
@@ -104,7 +104,7 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 
 **Free PDF Signer** è un programma gratuito e open source per leggere, compilare e firmare i PDF, alternativa semplice alla funzione "Compila e firma" di Acrobat Reader.
 
-**Usalo subito: <https://mircoso.github.io/free-pdf-signer/>**
+**Usalo subito: <https://free-pdf-signer.mircoso.com/>**
 
 - **Leggi** qualsiasi PDF, con zoom.
 - **Compila i moduli**: i campi modulo del PDF (caselle di testo, spunte, pulsanti di opzione, elenchi) si compilano direttamente e vengono salvati nel modulo.

@@ -2,8 +2,8 @@
 <resources>
     <string name="appName">Free PDF Signer</string>
     <string name="launcherName">PDF Signer</string>
-    <string name="launchUrl">https://mircoso.github.io/free-pdf-signer/</string>
+    <string name="launchUrl">https://free-pdf-signer.mircoso.com/</string>
     <string name="providerAuthority">io.github.mircoso.freepdfsigner.fileprovider</string>
-    <string name="assetStatements">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://mircoso.github.io\" } }]</string>
-    <string name="shareTarget">{ \"action\": \"https://mircoso.github.io/free-pdf-signer/share-target\", \"method\": \"POST\", \"enctype\": \"multipart/form-data\", \"params\": { \"files\": [{ \"name\": \"pdf\", \"accept\": [\"application/pdf\"] }] } }</string>
+    <string name="assetStatements">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://free-pdf-signer.mircoso.com\" } }]</string>
+    <string name="shareTarget">{ \"action\": \"https://free-pdf-signer.mircoso.com/share-target\", \"method\": \"POST\", \"enctype\": \"multipart/form-data\", \"params\": { \"files\": [{ \"name\": \"pdf\", \"accept\": [\"application/pdf\"] }] } }</string>
 </resources>

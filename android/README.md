@@ -1,7 +1,7 @@
 # Android package (Google Play)
 
 A small [Trusted Web Activity](https://developer.chrome.com/docs/android/trusted-web-activity)
-that opens `https://mircoso.github.io/free-pdf-signer/` as an Android app. It contains no
+that opens `https://free-pdf-signer.mircoso.com/` as an Android app. It contains no
 application code: the app is the web app, so it updates together with the site.
 
 - Package name: `io.github.mircoso.freepdfsigner`
@@ -25,6 +25,6 @@ Raise `versionCode` in `app/build.gradle` at every upload to Google Play.
 
 ## Full-screen mode
 
-The address bar disappears only when `https://mircoso.github.io/.well-known/assetlinks.json`
+The address bar disappears only when `https://free-pdf-signer.mircoso.com/.well-known/assetlinks.json`
 lists the SHA-256 fingerprint of the certificate that signs the installed app (the Play app
 signing key for store installs).

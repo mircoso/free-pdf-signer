@@ -1,13 +1,13 @@
 // Free PDF Signer - Copyright (C) 2026 Mirco Solato - AGPL-3.0-or-later
 // Anonymous usage counter (GoatCounter): how many times the app is opened, installed and used.
 // No cookies, no personal data, and nothing about the documents: only the names listed below.
-// It runs on the official site only; other copies of the app never contact the counter.
+// It runs on the official site (and its former address) only; other copies of the app never contact the counter.
 
 const ENDPOINT = 'https://free-pdf-signer.goatcounter.com/count';
-const OFFICIAL_HOST = 'mircoso.github.io';
+const OFFICIAL_HOSTS = ['free-pdf-signer.mircoso.com', 'mircoso.github.io'];
 
 function send(path, title, isEvent) {
-  if (location.hostname !== OFFICIAL_HOST) return;
+  if (!OFFICIAL_HOSTS.includes(location.hostname)) return;
   try {
     const params = new URLSearchParams({
       p: path,

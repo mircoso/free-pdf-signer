@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trusted Web Activity: shows https://mircoso.github.io/free-pdf-signer/ full screen. -->
+<!-- Trusted Web Activity: shows https://free-pdf-signer.mircoso.com/ full screen. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
@@ -73,8 +73,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:host="mircoso.github.io"
-                    android:pathPrefix="/free-pdf-signer/"
+                    android:host="free-pdf-signer.mircoso.com"
+                    android:pathPrefix="/"
                     android:scheme="https" />
             </intent-filter>
 

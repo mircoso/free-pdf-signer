@@ -3,9 +3,9 @@
 // When releasing, change the version here and in version.json.
 import { t } from './i18n.js';
 
-export const APP_VERSION = '1.8.2';
+export const APP_VERSION = '1.8.3';
 
-const OFFICIAL = 'https://mircoso.github.io/free-pdf-signer/';
+const OFFICIAL = 'https://free-pdf-signer.mircoso.com/';
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 const LAST_KEY = 'fps.lastUpdateCheck';
 const RELOAD_KEY = 'fps.reloadedFor';
