@@ -1,6 +1,6 @@
 // Free PDF Signer - Copyright (C) 2026 Mirco Solato - AGPL-3.0-or-later
 // Network first, cache as offline fallback: the app keeps working without a connection.
-const CACHE = 'fps-v4';
+const CACHE = 'fps-v5';
 const SHARED = 'fps-shared'; // holds a PDF shared to the app until the page picks it up
 const ASSETS = [
   './', 'index.html', 'css/style.css', 'js/app.js', 'js/i18n.js', 'js/update.js', 'js/stats.js', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'manifest.webmanifest',
@@ -48,6 +48,11 @@ self.addEventListener('fetch', e => {
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html')))
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(r => {
+        if (r) return r;
+        // A language page (it/, es/, ...) never opened online: offline, fall back to the main page.
+        if (req.mode === 'navigate' && url.pathname !== new URL('./', self.location).pathname) return Response.redirect('./', 302);
+        return caches.match('index.html');
+      }))
   );
 });

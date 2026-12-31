@@ -75,6 +75,8 @@ node serve.js          # then open http://localhost:5180/
 Any other static server works as well (`python -m http.server`, `npx serve`, nginx, Apache…).
 Opening `index.html` directly with a double click does not work, because browsers block JavaScript modules on `file://`.
 
+The folders `it/`, `es/`, `fr/`, `de/` and `zh/` hold a copy of the page in each language, so that search engines can read it. They are written by a script: after changing `index.html` or the texts in `js/i18n.js`, run `node tools/build-pages.js` and commit the result.
+
 ## Support the project ♥
 
 Free PDF Signer is free and always will be, with no advertising. After saving a PDF the app may show a small donation invite, once a day at most, that can be switched off for good. If it saved you time, you can offer me a coffee:

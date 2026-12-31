@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  Free PDF Signer - fill and sign PDF files in your browser.
+  Copyright (C) 2026 Mirco Solato
+  Licensed under the GNU Affero General Public License v3.0 or later. See LICENSE.
+-->
+<html lang="zh" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- seo:start (written by tools/build-pages.js) -->
+  <title>免费在线填写和签署 PDF，无需注册 - Free PDF Signer</title>
+  <meta name="description" content="在浏览器中免费填写和签署 PDF 文件。开源、无需账户、无需上传：文档始终保留在您的设备上，离线也能使用。">
+  <link rel="canonical" href="https://free-pdf-signer.mircoso.com/zh/">
+  <link rel="alternate" hreflang="en" href="https://free-pdf-signer.mircoso.com/">
+  <link rel="alternate" hreflang="it" href="https://free-pdf-signer.mircoso.com/it/">
+  <link rel="alternate" hreflang="es" href="https://free-pdf-signer.mircoso.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://free-pdf-signer.mircoso.com/fr/">
+  <link rel="alternate" hreflang="de" href="https://free-pdf-signer.mircoso.com/de/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://free-pdf-signer.mircoso.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://free-pdf-signer.mircoso.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="免费在线填写和签署 PDF，无需注册 - Free PDF Signer">
+  <meta property="og:description" content="免费打开、填写和签署 PDF 文件。开源，可离线使用，不上传任何内容。">
+  <meta property="og:image" content="https://free-pdf-signer.mircoso.com/icons/icon-512.png">
+  <meta property="og:url" content="https://free-pdf-signer.mircoso.com/zh/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free PDF Signer","url":"https://free-pdf-signer.mircoso.com/zh/","description":"在浏览器中免费填写和签署 PDF 文件。开源、无需账户、无需上传：文档始终保留在您的设备上，离线也能使用。","inLanguage":"zh-Hans","applicationCategory":"BusinessApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://free-pdf-signer.mircoso.com/icons/icon-512.png","license":"https://www.gnu.org/licenses/agpl-3.0.html","author":{"@type":"Person","name":"Mirco Solato","url":"https://mircoso.com/"}}</script>
+  <!-- seo:end -->
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PDF Signer">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="toolbar" id="toolbar">
+    <div class="brand"><img src="icon.svg" alt="" width="26" height="26"><span>Free PDF Signer</span></div>
+
+    <div class="group">
+      <button id="btnOpen" class="btn" data-i18n-title="open"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl" data-i18n="open">打开 PDF</span></button>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+    </div>
+
+    <div class="group needs-doc">
+      <button id="toolSelect" class="btn tool active" data-tool="select" data-i18n-title="select"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-2 6z"/></svg><span class="lbl" data-i18n="select">选择</span></button>
+      <button id="toolText" class="btn tool" data-tool="text" data-i18n-title="text"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 5v14M9 19h6"/></svg><span class="lbl" data-i18n="text">文本</span></button>
+      <button id="toolCheck" class="btn tool" data-tool="check" data-i18n-title="checkTitle" title="Check mark">✓</button>
+      <button id="toolDate" class="btn tool" data-tool="date" data-i18n-title="date"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lbl" data-i18n="date">日期</span></button>
+      <button id="btnSign" class="btn accent" data-i18n-title="sign"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span class="lbl" data-i18n="sign">签名</span></button>
+    </div>
+
+    <div class="group needs-doc props">
+      <label class="field"><span data-i18n="size">字号</span>
+        <input id="fontSize" type="number" min="6" max="96" value="12">
+      </label>
+      <input id="fontColor" type="color" value="#000000" data-i18n-title="color" title="Color">
+      <button id="btnDuplicate" class="btn" disabled data-i18n-title="duplicateTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg><span class="lbl" data-i18n="duplicate">复制</span></button>
+      <button id="btnDelete" class="btn danger" disabled data-i18n-title="delete"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lbl" data-i18n="delete">删除</span></button>
+    </div>
+
+    <div class="more-panel" id="morePanel">
+      <button id="btnPrint" class="btn needs-doc" data-i18n-title="print"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg><span class="lbl" data-i18n="print">打印</span></button>
+      <button id="btnClose" class="btn needs-doc" data-i18n-title="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl" data-i18n="close">关闭 PDF</span></button>
+      <div class="group needs-doc">
+        <button id="zoomOut" class="btn" aria-label="Zoom out">−</button>
+        <span id="zoomLabel" class="zoom">125%</span>
+        <button id="zoomIn" class="btn" aria-label="Zoom in">+</button>
+      </div>
+      <button id="btnInstall" class="btn" hidden data-i18n="install">安装应用</button>
+      <div class="lang">
+        <button id="btnLang" class="btn lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-title="language" title="Language"></button>
+        <div id="langMenu" class="lang-menu" role="listbox" hidden></div>
+      </div>
+      <button id="btnUpdate2" class="btn mobile-only" type="button" data-i18n="updCheck">检查更新</button>
+      <a class="btn mobile-only" href="https://paypal.me/MircoSolato" target="_blank" rel="noopener" data-i18n="donate">♥ 捐赠</a>
+      <a class="btn mobile-only" href="https://mircoso.com/" target="_blank" rel="noopener author">Mirco Solato</a>
+    </div>
+
+    <div class="group right">
+      <button id="btnSave" class="btn primary needs-doc" data-i18n-title="save"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="lbl" data-i18n="save">保存 PDF</span></button>
+      <button id="btnMore" class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <div id="hint" class="hint" hidden></div>
+
+  <main id="viewer">
+    <section id="empty" class="empty">
+      <img src="icon.svg" alt="" width="72" height="72">
+      <h1 data-i18n="emptyTitle">填写并签署您的 PDF</h1>
+      <p data-i18n="emptyText">将 PDF 拖到此处或选择文件。所有操作都在您的设备上完成,不会上传任何内容。</p>
+      <button id="btnOpen2" class="btn primary big" data-i18n="choose">选择 PDF</button>
+    </section>
+    <section id="landing" class="landing">
+      <div class="cards">
+        <article class="card"><h2 data-i18n="f1t">填写表单并添加文本</h2><p data-i18n="f1x">直接在 PDF 表单字段中输入,或点击页面任意位置添加文本、勾号和日期。</p></article>
+        <article class="card"><h2 data-i18n="f2t">使用您自己的签名</h2><p data-i18n="f2x">手写、输入或导入照片。可保存多个签名,每次选择合适的一个。</p></article>
+        <article class="card"><h2 data-i18n="f3t">文件始终在您手中</h2><p data-i18n="f3x">一切都在您的设备上完成。文档不会被上传,也无需注册账号。</p></article>
+        <article class="card"><h2 data-i18n="f4t">所有设备免费使用</h2><p data-i18n="f4x">开源且免费。支持 Windows、macOS、Linux、Android、iPhone 和 iPad,离线也能使用。</p></article>
+      </div>
+      <h2 class="how-title" data-i18n="howTitle">使用方法</h2>
+      <ol class="how">
+        <li data-i18n="how1">打开您的 PDF。</li>
+        <li data-i18n="how2">填写并放置签名。</li>
+        <li data-i18n="how3">保存已签名的副本。</li>
+      </ol>
+    </section>
+    <div id="pages" class="pages"></div>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="privacy">您的文件不会离开此设备。</span>
+    <button id="btnUpdate" class="linkbtn" type="button"><span id="appVersion"></span> · <span data-i18n="updCheck">检查更新</span></button>
+    <a href="https://github.com/mircoso/free-pdf-signer" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://mircoso.com/" target="_blank" rel="noopener author">Mirco Solato</a>
+    <a href="https://paypal.me/MircoSolato" target="_blank" rel="noopener" data-i18n="donate">♥ 捐赠</a>
+  </footer>
+
+  <dialog id="sigDialog" class="dialog">
+    <form method="dialog" class="dialog-head">
+      <h2 data-i18n="sigTitle">签名</h2>
+      <button class="btn" aria-label="Close">✕</button>
+    </form>
+
+    <h3 data-i18n="sigSaved">您的签名</h3>
+    <p id="sigEmpty" class="muted" data-i18n="sigNone">尚未保存签名。请在下方创建。</p>
+    <div id="sigList" class="sig-list"></div>
+
+    <h3 data-i18n="sigNew">新建签名</h3>
+    <div class="tabs">
+      <button class="tab active" data-tab="draw" data-i18n="sigDraw">手写</button>
+      <button class="tab" data-tab="type" data-i18n="sigType">输入</button>
+      <button class="tab" data-tab="image" data-i18n="sigImage">图片</button>
+    </div>
+
+    <div class="tabpane" id="pane-draw">
+      <canvas id="drawCanvas" class="draw-canvas"></canvas>
+      <div class="row">
+        <label class="field"><span data-i18n="color">颜色</span>
+          <select id="penColor">
+            <option value="#000000" data-i18n="black">黑色</option>
+            <option value="#0b2e8a" data-i18n="blue">蓝色</option>
+          </select>
+        </label>
+        <button id="drawClear" class="btn" data-i18n="clear">清除</button>
+      </div>
+    </div>
+
+    <div class="tabpane" id="pane-type" hidden>
+      <input id="typeText" type="text" class="wide" data-i18n-placeholder="typePlaceholder" placeholder="Your name">
+      <div class="row">
+        <label class="field"><span data-i18n="style">样式</span>
+          <select id="typeFont">
+            <option value="'Segoe Script','Snell Roundhand','Apple Chancery','URW Chancery L',cursive">Script</option>
+            <option value="'Brush Script MT','Lucida Handwriting','Bradley Hand','Comic Sans MS',cursive">Brush</option>
+            <option value="Georgia,'Times New Roman',serif" data-italic="1">Serif</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="color">颜色</span>
+          <select id="typeColor">
+            <option value="#000000" data-i18n="black">黑色</option>
+            <option value="#0b2e8a" data-i18n="blue">蓝色</option>
+          </select>
+        </label>
+      </div>
+      <canvas id="typePreview" class="preview"></canvas>
+    </div>
+
+    <div class="tabpane" id="pane-image" hidden>
+      <div class="row">
+        <input id="imgFile" type="file" accept="image/*">
+        <label class="check"><input id="imgRemoveBg" type="checkbox" checked> <span data-i18n="removeBg">去除白色背景</span></label>
+      </div>
+      <canvas id="imgPreview" class="preview"></canvas>
+    </div>
+
+    <div class="row end">
+      <input id="sigName" type="text" data-i18n-placeholder="sigNamePlaceholder" placeholder="Name (optional)">
+      <button id="sigSave" class="btn primary" data-i18n="sigSave">保存签名</button>
+    </div>
+    <p class="muted small" data-i18n="sigNote">签名仅保存在此浏览器中。它们是图形签名,不是经过认证的数字签名。</p>
+  </dialog>
+
+  <dialog id="infoDialog" class="dialog">
+    <h2 id="infoTitle"></h2>
+    <p id="infoText" class="info-text"></p>
+    <form method="dialog" class="row end"><button class="btn primary" data-i18n="ok">OK</button></form>
+  </dialog>
+
+  <aside id="donate" class="donate" hidden>
+    <button id="donateClose" class="donate-x" type="button" aria-label="Close">✕</button>
+    <p data-i18n="donateText">对您有帮助吗?Free PDF Signer 免费且无广告:请作者喝杯咖啡,支持它继续发展。</p>
+    <div class="row">
+      <a id="donateLink" class="btn accent" href="https://paypal.me/MircoSolato" target="_blank" rel="noopener" data-i18n="donate">♥ 捐赠</a>
+      <button id="donateNever" class="linkbtn" type="button" data-i18n="donateNever">不再显示</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="printRoot" aria-hidden="true"></div>
+  <style id="printPageStyle"></style>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

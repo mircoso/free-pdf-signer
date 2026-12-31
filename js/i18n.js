@@ -345,6 +345,8 @@ const LANGS = [
 const LANG_KEY = 'fps.lang';
 let lang = '';
 try { lang = localStorage.getItem(LANG_KEY) || ''; } catch (e) { lang = ''; }
+// A page written in one language (it/, es/, ...) opens in that language, unless the user chose another.
+if (!STRINGS[lang]) lang = document.documentElement.dataset.lang || '';
 if (!STRINGS[lang]) {
   const wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'])
     .map(l => String(l).toLowerCase().slice(0, 2));

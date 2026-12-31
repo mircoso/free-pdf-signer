@@ -1,4 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://free-pdf-signer.mircoso.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://free-pdf-signer.mircoso.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://free-pdf-signer.mircoso.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://free-pdf-signer.mircoso.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://free-pdf-signer.mircoso.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://free-pdf-signer.mircoso.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://free-pdf-signer.mircoso.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://free-pdf-signer.mircoso.com/zh/"/>
+  </url>
+  <url>
+    <loc>https://free-pdf-signer.mircoso.com/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://free-pdf-signer.mircoso.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://free-pdf-signer.mircoso.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://free-pdf-signer.mircoso.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://free-pdf-signer.mircoso.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://free-pdf-signer.mircoso.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://free-pdf-signer.mircoso.com/zh/"/>
+  </url>
+  <url>
+    <loc>https://free-pdf-signer.mircoso.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://free-pdf-signer.mircoso.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://free-pdf-signer.mircoso.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://free-pdf-signer.mircoso.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://free-pdf-signer.mircoso.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://free-pdf-signer.mircoso.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://free-pdf-signer.mircoso.com/zh/"/>
+  </url>
+  <url>
+    <loc>https://free-pdf-signer.mircoso.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://free-pdf-signer.mircoso.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://free-pdf-signer.mircoso.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://free-pdf-signer.mircoso.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://free-pdf-signer.mircoso.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://free-pdf-signer.mircoso.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://free-pdf-signer.mircoso.com/zh/"/>
+  </url>
+  <url>
+    <loc>https://free-pdf-signer.mircoso.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://free-pdf-signer.mircoso.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://free-pdf-signer.mircoso.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://free-pdf-signer.mircoso.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://free-pdf-signer.mircoso.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://free-pdf-signer.mircoso.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://free-pdf-signer.mircoso.com/zh/"/>
+  </url>
+  <url>
+    <loc>https://free-pdf-signer.mircoso.com/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://free-pdf-signer.mircoso.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://free-pdf-signer.mircoso.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://free-pdf-signer.mircoso.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://free-pdf-signer.mircoso.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://free-pdf-signer.mircoso.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://free-pdf-signer.mircoso.com/zh/"/>
+  </url>
 </urlset>
