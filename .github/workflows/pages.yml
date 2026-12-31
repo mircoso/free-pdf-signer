@@ -28,3 +28,18 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing and the other IndexNow search engines that the pages changed.
+  # The key is public by design: it only proves that the request comes from the site owner.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notify IndexNow
+        run: |
+          sleep 120   # the copy on free-pdf-signer.mircoso.com is published by Cloudflare a little later
+          urls=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | awk '{printf "%s\"%s\"", (NR>1?",":""), $0}')
+          curl -sS -o /dev/null -w 'IndexNow: %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"free-pdf-signer.mircoso.com\",\"key\":\"cef89af50bebf257c77d62b73a9953a6\",\"keyLocation\":\"https://free-pdf-signer.mircoso.com/cef89af50bebf257c77d62b73a9953a6.txt\",\"urlList\":[$urls]}" || true
