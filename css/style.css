@@ -393,9 +393,9 @@ a.btn { text-decoration: none; }
 }
 
 /* presentation shown before a PDF is opened */
-.landing { max-width: 920px; margin: 26px auto 40px; padding: 0 16px; }
+.landing { max-width: 820px; margin: 26px auto 40px; padding: 0 16px; }
 body.has-doc .landing { display: none; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 .card h2 { margin: 0 0 6px; font-size: 16px; }
 .card p { margin: 0; color: var(--muted); line-height: 1.5; }
@@ -409,6 +409,9 @@ body.has-doc .landing { display: none; }
   background: var(--brand); color: var(--brand-ink); font-weight: 700;
 }
 .empty { margin-top: 6vh; }
+
+/* Paragraphs are justified; hyphenation follows the page language and avoids wide gaps. */
+.card p, .info-text, .donate p, .dialog p.small { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 
 /* ---------- print: only the prepared page images ---------- */
 #printRoot { display: none; }
