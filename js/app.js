@@ -1132,32 +1132,54 @@ function showInfo(title, text) {
   $('infoDialog').showModal();
 }
 
-const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ||
+  document.referrer.startsWith('android-app://');
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(navigator.userAgent);
+const TIP_KEY = 'fps.tipInstall';
 let installEvent = null;
 
 // Chrome, Edge and Android tell us when the app can be installed; iOS has no such signal.
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   installEvent = e;
-  $('btnInstall').hidden = false;
 });
-if (isIos && !standalone) $('btnInstall').hidden = false;
 
-$('btnInstall').addEventListener('click', async () => {
-  if (!installEvent) { showInfo(t('installTitle'), t('installIos')); return; }
-  installEvent.prompt();
-  await installEvent.userChoice;
-  installEvent = null;
-  $('btnInstall').hidden = true;
-});
+// Installs directly where the browser allows it, otherwise explains the steps for this device.
+async function installApp() {
+  if (!installEvent) {
+    showInfo(t('installTitle'), t(isIos ? 'installIos' : isAndroid ? 'installAndroid' : 'installPc'));
+    return;
+  }
+  const ev = installEvent;
+  installEvent = null; // it can be used only once
+  ev.prompt();
+  await ev.userChoice;
+}
+
+function closeTip() {
+  $('tip').hidden = true;
+  try { localStorage.setItem(TIP_KEY, 'closed'); } catch (e) { /* ignore */ }
+}
+
+if (!standalone) {
+  $('btnInstall').hidden = false;
+  let closed = false;
+  try { closed = localStorage.getItem(TIP_KEY) === 'closed'; } catch (e) { /* ignore */ }
+  $(isIos || isAndroid ? 'tipPhone' : 'tipPc').hidden = false;
+  $('tip').hidden = closed;
+}
+$('btnInstall').addEventListener('click', installApp);
+$('tipHow').addEventListener('click', installApp);
+$('tipClose').addEventListener('click', closeTip);
 
 countVisit(standalone);
 
 window.addEventListener('appinstalled', () => {
   countEvent('install');
   $('btnInstall').hidden = true;
+  closeTip();
   // Where the system lets installed web apps open files, explain how to make this the PDF app.
   if ('launchQueue' in window) showInfo(t('assocTitle'), t('assocText'));
 });
