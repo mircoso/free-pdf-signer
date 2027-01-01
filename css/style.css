@@ -309,6 +309,35 @@ input.ff[type=checkbox], input.ff[type=radio] { padding: 0; accent-color: #1c243
 
 .info-text { white-space: pre-line; line-height: 1.6; margin: 14px 0 4px; }
 
+/* commands of the selected element, next to it on the page */
+.props {
+  position: absolute; z-index: 4; display: flex; align-items: center; gap: 6px; width: max-content;
+  padding: 5px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
+}
+.props .text-only { display: none; align-items: center; gap: inherit; }
+.props.for-text .text-only { display: flex; }
+.props #fontSize { width: 48px; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.props #fontSize::-webkit-inner-spin-button { display: none; }
+.a-small { font-size: 12px; font-weight: 700; }
+.a-big { font-size: 18px; line-height: 1; font-weight: 700; }
+
+/* computers, with a PDF open: Print stays next to Save, Install is on the start page */
+@media (min-width: 761px) {
+  body.has-doc #btnPrint { order: 1; margin-left: auto; }
+  body.has-doc .group.right { order: 2; margin-left: 0; }
+  body.has-doc #btnInstall { display: none; }
+}
+@media (max-width: 1150px) {
+  body.has-doc .brand span { display: none; }
+}
+/* medium windows: the commands with a clear icon lose their label, so that the toolbar stays on one row */
+@media (min-width: 761px) and (max-width: 1150px) {
+  body.has-doc .toolbar { column-gap: 8px; }
+  body.has-doc :is(#toolSelect, #toolDate, #btnPrint) { display: inline-flex; align-items: center; padding: 6px 9px; }
+  body.has-doc :is(#toolSelect, #toolDate, #btnPrint) .ico { display: block; }
+  body.has-doc :is(#toolSelect, #toolDate, #btnPrint) .lbl { display: none; }
+}
+
 /* toolbar icons: used on small screens, where labels are hidden */
 .ico { display: none; width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #btnMore { display: none; }
@@ -333,9 +362,9 @@ a.btn { text-decoration: none; }
     top: calc(100% + 4px);
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
-    min-width: 200px;
-    padding: 10px;
+    gap: 2px;
+    min-width: 220px;
+    padding: 6px;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -343,30 +372,21 @@ a.btn { text-decoration: none; }
     z-index: 20;
   }
   .more-panel.open { display: flex; }
-  .more-panel .btn { justify-content: flex-start; gap: 8px; }
+  .more-panel .btn { justify-content: flex-start; gap: 10px; border-color: transparent; min-height: 42px; }
+  .more-panel .zoom-group .btn { justify-content: center; border-color: var(--line); min-width: 46px; }
+  .more-panel .sep { margin-top: 5px; position: relative; }
+  .more-panel .sep::before { content: ''; position: absolute; left: 0; right: 0; top: -4px; border-top: 1px solid var(--line); }
   .more-panel .lbl { display: inline; }
   .toolbar .more-panel .mobile-only { display: inline-flex; }
   .more-panel .group { justify-content: space-between; }
   .more-panel .lang-btn { width: 100%; }
   .more-panel .lang-menu { left: 0; right: 0; }
 
-  /* commands for the selected element appear at the bottom, within thumb reach */
-  .toolbar .props {
-    display: none;
-    position: fixed;
-    left: 8px;
-    right: 8px;
-    bottom: 10px;
-    justify-content: center;
-    gap: 8px;
-    padding: 8px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, .3);
-    z-index: 15;
-  }
-  body.has-selection .toolbar .props { display: flex; }
+  .toolbar #toolSelect { display: none; } /* pressing the active tool again does the same */
+  .props { gap: 5px; }
+  .props .ico { display: block; }
+  .props .lbl { display: none; }
+  .props .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; padding: 0 8px; }
 
   .footer { display: none; }
   .hint { padding: 5px 8px; font-size: 13px; }
@@ -422,4 +442,9 @@ body.has-doc .landing { display: none; }
   .print-page { width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; break-after: page; page-break-after: always; }
   .print-page:last-child { break-after: auto; page-break-after: auto; }
   .print-page img { display: block; max-width: 100%; max-height: 100%; }
+}
+/* very narrow phones: all the buttons stay on one row */
+@media (max-width: 345px) {
+  .toolbar, .toolbar > .group { gap: 2px; }
+  .toolbar > .group .btn { min-width: 34px; padding: 0 6px; }
 }

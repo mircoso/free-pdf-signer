@@ -443,8 +443,11 @@ function addAnno(a) {
     txt.spellcheck = false;
     el.append(txt);
     a.txt = txt;
-    txt.addEventListener('input', () => { a.text = readText(txt); state.dirty = true; });
-    txt.addEventListener('blur', () => endEdit(a));
+    txt.addEventListener('input', () => { a.text = readText(txt); state.dirty = true; placeProps(); });
+    txt.addEventListener('blur', () => {
+      if (usingProps && !readText(txt).trim()) return; // choosing the size before writing: keep the empty text
+      endEdit(a);
+    });
     txt.addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
       if (e.key === 'Escape') { e.preventDefault(); txt.blur(); }
@@ -507,16 +510,36 @@ function position(a) {
     a.el.style.width = a.w * s + 'px';
     a.el.style.height = a.h * s + 'px';
   }
+  if (a === state.selected) placeProps();
+}
+
+// The commands of the selected element float next to it: above, or below when there is no room.
+let usingProps = false; // true while the last touch or click was on those commands
+function placeProps() {
+  const a = state.selected, bar = $('props');
+  bar.hidden = !a;
+  if (!a) return;
+  const view = viewer.getBoundingClientRect(), r = a.el.getBoundingClientRect();
+  const left = r.left - view.left + viewer.scrollLeft, top = r.top - view.top + viewer.scrollTop;
+  const maxLeft = viewer.scrollLeft + viewer.clientWidth - bar.offsetWidth - 6;
+  const above = top - bar.offsetHeight - 10;
+  bar.style.left = Math.max(viewer.scrollLeft + 6, Math.min(left, maxLeft)) + 'px';
+  bar.style.top = (above >= viewer.scrollTop + 4 ? above : top + r.height + 12) + 'px';
 }
 
 function select(a) {
-  if (state.selected && state.selected !== a) state.selected.el.classList.remove('selected');
+  const prev = state.selected;
   state.selected = a;
-  $('btnDelete').disabled = !a;
-  $('btnDuplicate').disabled = !a;
-  document.body.classList.toggle('has-selection', !!a);
+  if (prev && prev !== a) {
+    prev.el.classList.remove('selected');
+    if (prev.editing && document.activeElement !== prev.txt) endEdit(prev); // left empty
+  }
+  if (a) {
+    a.el.classList.add('selected');
+    $('props').classList.toggle('for-text', a.type === 'text');
+  }
+  placeProps();
   if (!a) return;
-  a.el.classList.add('selected');
   if (a.type === 'text') {
     $('fontSize').value = a.size;
     $('fontColor').value = a.color;
@@ -1060,8 +1083,11 @@ $('btnMore').addEventListener('click', e => {
   const open = $('morePanel').classList.toggle('open');
   $('btnMore').setAttribute('aria-expanded', String(open));
 });
+// The menu closes after a choice; zoom and language are used in place.
 document.addEventListener('click', e => {
-  if (!$('morePanel').contains(e.target)) $('morePanel').classList.remove('open');
+  if ($('morePanel').contains(e.target) && (e.target === $('morePanel') || e.target.closest('.zoom-group, .lang'))) return;
+  $('morePanel').classList.remove('open');
+  $('btnMore').setAttribute('aria-expanded', 'false');
 });
 $('btnClose').addEventListener('click', closePdf);
 $('btnSign').addEventListener('click', openSigDialog);
@@ -1069,7 +1095,26 @@ $('btnDelete').addEventListener('click', () => removeAnno(state.selected));
 $('btnDuplicate').addEventListener('click', duplicateAnno);
 $('zoomIn').addEventListener('click', () => setZoom(1.2));
 $('zoomOut').addEventListener('click', () => setZoom(1 / 1.2));
-document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+// Pressing the active tool again leaves it.
+document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(state.tool === b.dataset.tool ? 'select' : b.dataset.tool)));
+
+document.addEventListener('pointerdown', e => { usingProps = $('props').contains(e.target); }, true);
+// The buttons do not take the focus: on phones the keyboard stays open while the text is being written.
+$('props').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+function stepSize(dir) {
+  const v = Number($('fontSize').value) || 12;
+  $('fontSize').value = clamp(v + dir * (v + dir > 24 ? 2 : 1), 6, 96);
+  $('fontSize').dispatchEvent(new Event('input'));
+}
+$('sizeDown').addEventListener('click', () => stepSize(-1));
+$('sizeUp').addEventListener('click', () => stepSize(1));
+$('fontSize').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault(); // otherwise the new line ends up in the text
+  const a = state.selected;
+  if (a && a.editing) a.txt.focus(); else e.target.blur();
+});
+new ResizeObserver(placeProps).observe(viewer);
 
 $('fontSize').addEventListener('input', e => {
   const a = state.selected;

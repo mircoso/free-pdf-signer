@@ -40,6 +40,7 @@
 
     <div class="group">
       <button id="btnOpen" class="btn" data-i18n-title="open"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl" data-i18n="open">Open PDF</span></button>
+      <button id="btnClose" class="btn needs-doc" data-i18n-title="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl" data-i18n="close">Close PDF</span></button>
       <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
     </div>
 
@@ -51,19 +52,9 @@
       <button id="btnSign" class="btn accent" data-i18n-title="sign"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span class="lbl" data-i18n="sign">Signature</span></button>
     </div>
 
-    <div class="group needs-doc props">
-      <label class="field"><span data-i18n="size">Size</span>
-        <input id="fontSize" type="number" min="6" max="96" value="12">
-      </label>
-      <input id="fontColor" type="color" value="#000000" data-i18n-title="color" title="Color">
-      <button id="btnDuplicate" class="btn" disabled data-i18n-title="duplicateTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg><span class="lbl" data-i18n="duplicate">Duplicate</span></button>
-      <button id="btnDelete" class="btn danger" disabled data-i18n-title="delete"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lbl" data-i18n="delete">Delete</span></button>
-    </div>
-
     <div class="more-panel" id="morePanel">
       <button id="btnPrint" class="btn needs-doc" data-i18n-title="print"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg><span class="lbl" data-i18n="print">Print</span></button>
-      <button id="btnClose" class="btn needs-doc" data-i18n-title="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lbl" data-i18n="close">Close PDF</span></button>
-      <div class="group needs-doc">
+      <div class="group needs-doc zoom-group">
         <button id="zoomOut" class="btn" aria-label="Zoom out">−</button>
         <span id="zoomLabel" class="zoom">125%</span>
         <button id="zoomIn" class="btn" aria-label="Zoom in">+</button>
@@ -73,7 +64,7 @@
         <button id="btnLang" class="btn lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-title="language" title="Language"></button>
         <div id="langMenu" class="lang-menu" role="listbox" hidden></div>
       </div>
-      <button id="btnUpdate2" class="btn mobile-only" type="button" data-i18n="updCheck">Check for updates</button>
+      <button id="btnUpdate2" class="btn mobile-only sep" type="button" data-i18n="updCheck">Check for updates</button>
       <a class="btn mobile-only" href="https://paypal.me/MircoSolato" target="_blank" rel="noopener" data-i18n="donate">♥ Donate</a>
       <a class="btn mobile-only" href="https://mircoso.com/" target="_blank" rel="noopener author">Mirco Solato</a>
     </div>
@@ -114,6 +105,16 @@
       </ol>
     </section>
     <div id="pages" class="pages"></div>
+    <div id="props" class="props" role="toolbar" hidden>
+      <div class="text-only">
+        <button id="sizeDown" class="btn" type="button" data-i18n-title="sizeDown" title="Smaller text"><span class="a-small">A</span>−</button>
+        <input id="fontSize" type="number" min="6" max="96" value="12" inputmode="numeric" data-i18n-title="textSize" title="Text size">
+        <button id="sizeUp" class="btn" type="button" data-i18n-title="sizeUp" title="Larger text"><span class="a-big">A</span>+</button>
+        <input id="fontColor" type="color" value="#000000" data-i18n-title="color" title="Color">
+      </div>
+      <button id="btnDuplicate" class="btn" data-i18n-title="duplicateTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg><span class="lbl" data-i18n="duplicate">Duplicate</span></button>
+      <button id="btnDelete" class="btn danger" data-i18n-title="delete"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lbl" data-i18n="delete">Delete</span></button>
+    </div>
   </main>
 
   <footer class="footer">
