@@ -433,6 +433,24 @@ body.has-doc .landing { display: none; }
 /* Paragraphs are justified; hyphenation follows the page language and avoids wide gaps. */
 .card p, .info-text, .donate p, .dialog p.small { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 
+/* ---------- privacy page ---------- */
+.text-page { display: block; height: auto; font-size: 16px; line-height: 1.6; }
+.text-page header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.text-page .brand { display: flex; color: inherit; text-decoration: none; }
+.text-page .brand span { display: inline; }
+.text-page nav { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14px; }
+.text-page a { color: var(--brand); }
+.text-page nav a { display: inline-block; padding: 4px 0; text-decoration: none; }
+.text-page nav span { padding: 4px 0; font-weight: 700; }
+.text-page main { display: block; max-width: 760px; margin: 0 auto; padding: 24px 18px 48px; overflow: visible; }
+.text-page h1 { margin: 0 0 12px; font-size: 28px; }
+.text-page h2 { margin: 30px 0 8px; font-size: 19px; }
+.text-page p { margin: 0 0 12px; }
+.text-page .lead { font-size: 18px; }
+.text-page ul { margin: 0 0 12px; padding-left: 22px; }
+.text-page .small { margin-top: 30px; color: var(--muted); font-size: 14px; }
+@media (prefers-color-scheme: dark) { .text-page a { color: #86b3f0; } .text-page .brand { color: inherit; } }
+
 /* ---------- print: only the prepared page images ---------- */
 #printRoot { display: none; }
 @media print {

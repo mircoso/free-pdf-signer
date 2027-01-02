@@ -1,13 +1,16 @@
 // Free PDF Signer - Copyright (C) 2026 Mirco Solato - AGPL-3.0-or-later
 // Writes the search metadata of index.html and one copy of the page per language
 // (it/, es/, fr/, de/, zh/) with the texts already translated, so that search engines
-// can read every language. Run it after changing index.html or js/i18n.js:
+// can read every language. It also writes the privacy page of every language from
+// tools/privacy-texts.js. Run it after changing index.html, js/i18n.js or those texts:
 //
 //   node tools/build-pages.js
 //
 // No dependencies; works with old versions of Node.
 const fs = require('fs');
 const path = require('path');
+
+const privacy = require('./privacy-texts.js');
 
 const root = path.join(__dirname, '..');
 const SITE = 'https://free-pdf-signer.mircoso.com/';
@@ -131,20 +134,93 @@ for (const code of CODES) {
   html = html.replace('<html lang="en">', `<html lang="${code}" data-lang="${code}">`);
   // The copy sits one folder down: every relative address keeps pointing at the main folder.
   html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="../">');
+  html = html.replace(/href="privacy\/"/g, `href="${code}/privacy/"`);
   html = translate(html, strings, code);
   const dir = path.join(root, code);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir);
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
+// The privacy page: plain HTML, no scripts and no counter.
+const NAMES = { en: 'English', it: 'Italiano', es: 'Español', fr: 'Français', de: 'Deutsch', zh: '中文' };
+const privacyUrl = code => urlOf(code) + 'privacy/';
+
+function rich(text) {
+  return esc(text).replace(/\[([^\]]+)\]\((\w+)\)/g, (all, label, key) => {
+    if (!privacy.LINKS[key]) throw new Error('unknown link: ' + key);
+    return `<a href="${privacy.LINKS[key]}" target="_blank" rel="noopener">${label}</a>`;
+  });
+}
+
+// Written by hand because old versions of Node only know the English month names.
+const MONTHS = {
+  en: 'January February March April May June July August September October November December',
+  it: 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre',
+  es: 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre',
+  fr: 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
+  de: 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'
+};
+function dateText(iso, code) {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (code === 'zh') return `${y}年${m}月${d}日`;
+  const month = MONTHS[code].split(' ')[m - 1];
+  if (code === 'es') return `${d} de ${month} de ${y}`;
+  if (code === 'de') return `${d}. ${month} ${y}`;
+  return `${code === 'fr' && d === 1 ? '1er' : d} ${month} ${y}`;
+}
+
+function privacyPage(code) {
+  const p = privacy.TEXTS[code];
+  const up = code === 'en' ? '../' : '../../';
+  const out = ['<!DOCTYPE html>',
+    '<!-- Free PDF Signer - Copyright (C) 2026 Mirco Solato - AGPL-3.0-or-later. Written by tools/build-pages.js. -->',
+    `<html lang="${code}">`, '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${esc(p.title)}</title>`,
+    `  <meta name="description" content="${esc(p.desc)}">`,
+    `  <link rel="canonical" href="${privacyUrl(code)}">`];
+  for (const c of CODES) out.push(`  <link rel="alternate" hreflang="${META[c].hreflang}" href="${privacyUrl(c)}">`);
+  out.push(`  <link rel="alternate" hreflang="x-default" href="${privacyUrl('en')}">`,
+    '  <meta name="theme-color" content="#1f4e8c">',
+    `  <link rel="icon" href="${up}icon.svg" type="image/svg+xml">`,
+    `  <link rel="stylesheet" href="${up}css/style.css">`,
+    '</head>', '<body class="text-page">', '  <header>',
+    `    <a class="brand" href="../"><img src="${up}icon.svg" alt="" width="26" height="26"><span>Free PDF Signer</span></a>`,
+    '    <nav>');
+  for (const c of CODES) {
+    const href = up + (c === 'en' ? '' : c + '/') + 'privacy/';
+    out.push(c === code ? `      <span aria-current="page">${NAMES[c]}</span>` : `      <a href="${href}" hreflang="${META[c].hreflang}" lang="${c}">${NAMES[c]}</a>`);
+  }
+  out.push('    </nav>', '  </header>', '  <main>', `    <h1>${esc(p.h1)}</h1>`, `    <p class="lead">${rich(p.lead)}</p>`);
+  for (const [title, parts] of p.sections) {
+    out.push(`    <h2>${esc(title)}</h2>`);
+    for (const part of parts) {
+      if (Array.isArray(part)) out.push('    <ul>', ...part.map(x => `      <li>${rich(x)}</li>`), '    </ul>');
+      else out.push(`    <p>${rich(part)}</p>`);
+    }
+  }
+  out.push(`    <p class="small">${esc(p.updated.replace('{date}', dateText(privacy.UPDATED, code)))}</p>`,
+    `    <p><a href="../">${esc(p.back)}</a></p>`, '  </main>', '</body>', '</html>', '');
+  return out.join('\n');
+}
+
+for (const code of CODES) {
+  const dir = path.join(root, code === 'en' ? '' : code, 'privacy');
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir);
+  fs.writeFileSync(path.join(dir, 'index.html'), privacyPage(code));
+}
+
 const map = ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
-for (const code of CODES) {
-  map.push('  <url>', `    <loc>${urlOf(code)}</loc>`);
-  for (const c of CODES) map.push(`    <xhtml:link rel="alternate" hreflang="${META[c].hreflang}" href="${urlOf(c)}"/>`);
-  map.push('  </url>');
+for (const address of [urlOf, privacyUrl]) {
+  for (const code of CODES) {
+    map.push('  <url>', `    <loc>${address(code)}</loc>`);
+    for (const c of CODES) map.push(`    <xhtml:link rel="alternate" hreflang="${META[c].hreflang}" href="${address(c)}"/>`);
+    map.push('  </url>');
+  }
 }
 map.push('</urlset>', '');
 fs.writeFileSync(path.join(root, 'sitemap.xml'), map.join('\n'));
 
-console.log('Written: index.html, sitemap.xml, ' + CODES.filter(c => c !== 'en').map(c => c + '/index.html').join(', '));
+console.log('Written: index.html, sitemap.xml, ' + CODES.filter(c => c !== 'en').map(c => c + '/index.html').join(', ') + ' and the privacy pages');

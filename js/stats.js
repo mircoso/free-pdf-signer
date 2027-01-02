@@ -1,6 +1,7 @@
 // Free PDF Signer - Copyright (C) 2026 Mirco Solato - AGPL-3.0-or-later
 // Anonymous usage counter (GoatCounter): how many times the app is opened, installed and used.
-// No cookies, no personal data, and nothing about the documents: only the names listed below.
+// No cookies, nothing that identifies the user, and nothing about the documents: only the names listed below.
+// The privacy page (tools/privacy-texts.js) describes what is sent: keep it up to date.
 // It runs on the official site (and its former address) only; other copies of the app never contact the counter.
 
 const ENDPOINT = 'https://free-pdf-signer.goatcounter.com/count';

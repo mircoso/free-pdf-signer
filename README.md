@@ -37,7 +37,9 @@
 
 Your PDF files, their content, the text you type and your signatures stay on your device: they are never sent anywhere.
 
-The official site counts anonymous usage with [GoatCounter](https://www.goatcounter.com), an open source, privacy-friendly counter: how many times the app is opened (web page or installed app), installed, how many times a PDF is saved, and how many times the donation link is clicked. It uses no cookies and collects no personal data; nothing about your documents is included. Copies of the app hosted elsewhere, or run on your own computer, do not contact the counter at all. The code is in [`js/stats.js`](js/stats.js).
+The official site counts anonymous usage with [GoatCounter](https://www.goatcounter.com), an open source, privacy-friendly counter: how many times the app is opened (web page or installed app), installed, how many times a PDF is saved or printed, and how many times the donation link is clicked. It uses no cookies and does not identify you; nothing about your documents is included. Copies of the app hosted elsewhere, or run on your own computer, do not contact the counter at all. The code is in [`js/stats.js`](js/stats.js).
+
+All the details are on the [privacy page](https://free-pdf-signer.mircoso.com/privacy/).
 
 ## Supported systems
 
@@ -75,7 +77,7 @@ node serve.js          # then open http://localhost:5180/
 Any other static server works as well (`python -m http.server`, `npx serve`, nginx, Apache…).
 Opening `index.html` directly with a double click does not work, because browsers block JavaScript modules on `file://`.
 
-The folders `it/`, `es/`, `fr/`, `de/` and `zh/` hold a copy of the page in each language, so that search engines can read it. They are written by a script: after changing `index.html` or the texts in `js/i18n.js`, run `node tools/build-pages.js` and commit the result.
+The folders `it/`, `es/`, `fr/`, `de/` and `zh/` hold a copy of the page in each language, so that search engines can read it. They are written by a script: after changing `index.html` or the texts in `js/i18n.js` or `tools/privacy-texts.js` (the privacy page), run `node tools/build-pages.js` and commit the result.
 
 ## Support the project ♥
 
@@ -116,7 +118,7 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 - **Stampa** il documento con tutto ciò che hai aggiunto, direttamente dall'app (pulsante o `Ctrl+P`).
 - **Più firme**: salva tutte le firme che ti servono (la tua, la sigla, il timbro aziendale…) e scegli quella giusta ogni volta.
 - **Salva** un nuovo PDF con testo e firme incorporati; il file originale non viene modificato.
-- **Privacy**: tutto avviene nel browser, nessun file viene caricato online. Il sito ufficiale conta in forma anonima aperture, installazioni e salvataggi con [GoatCounter](https://www.goatcounter.com): niente cookie, niente dati personali, nulla sui documenti.
+- **Privacy**: tutto avviene nel browser, nessun file viene caricato online. Il sito ufficiale conta in forma anonima aperture, installazioni, salvataggi, stampe e clic sul collegamento per donare con [GoatCounter](https://www.goatcounter.com): niente cookie, nulla sui documenti. Tutti i dettagli nella [pagina privacy](https://free-pdf-signer.mircoso.com/it/privacy/).
 - **Aggiornamento automatico**: l'app cerca una nuova versione una volta a settimana e si aggiorna da sola; *Controlla aggiornamenti* in fondo alla finestra forza il controllo.
 - Interfaccia in italiano, inglese, spagnolo, francese, tedesco e cinese.
 - Con **Installa app** ottieni l'icona sul desktop o sulla schermata Home del telefono; su computer l'app installata compare in *Apri con* per i file PDF e può diventare l'app predefinita.
