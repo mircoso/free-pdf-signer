@@ -83,9 +83,7 @@ The folders `it/`, `es/`, `fr/`, `de/` and `zh/` hold a copy of the page in each
 
 Free PDF Signer is free and always will be, with no advertising. After saving a PDF the app may show a small donation invite, once a day at most, that can be switched off for good. If it saved you time, you can offer me a coffee:
 
-**[Donate with PayPal → paypal.me/MircoSolato](https://paypal.me/MircoSolato)**
-
-<a href="https://paypal.me/MircoSolato"><img src="docs/paypal-qr.jpeg" alt="PayPal donation QR code" width="220"></a>
+**[Donate on Ko-fi → ko-fi.com/mircoso](https://ko-fi.com/mircoso)**
 
 ## Contributing
 
@@ -129,7 +127,7 @@ Bundled libraries (PDF.js, pdf-lib) keep their own licenses: see [THIRD-PARTY-NO
 ### Sostieni il progetto ♥
 
 Il programma è gratuito e lo resterà. Se ti è stato utile puoi offrirmi un caffè:
-**[Dona con PayPal → paypal.me/MircoSolato](https://paypal.me/MircoSolato)** oppure inquadra il QR code qui sopra.
+**[Dona su Ko-fi → ko-fi.com/mircoso](https://ko-fi.com/mircoso)**
 
 ### Licenza
 

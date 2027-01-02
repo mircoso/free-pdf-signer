@@ -10,6 +10,7 @@ exports.LINKS = {
   goatcounter: 'https://www.goatcounter.com/help/privacy',
   cloudflare: 'https://www.cloudflare.com/privacypolicy/',
   github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+  kofi: 'https://more.ko-fi.com/privacy',
   paypal: 'https://www.paypal.com/it/legalhub/paypal/privacy-full',
   google: 'https://policies.google.com/privacy',
   linkedin: 'https://www.linkedin.com/in/mirco-solato-60523829/',
@@ -47,7 +48,8 @@ exports.TEXTS = {
         'About once a week the app asks the site for the latest version number, to update itself. Nothing about you or your documents is sent.'
       ]],
       ['Donations and Google Play', [
-        'Donations are optional and take place on PayPal\'s site, under its rules: see [PayPal\'s privacy policy](paypal).',
+        'Donations are optional. Those who donate do so on Ko-fi, which collects the payment through PayPal or by card. Ko-fi and PayPal process their data on their own account, under their own policies: see the privacy policies of [Ko-fi](kofi) and [PayPal](paypal).',
+        'The site receives no payment data, but the donation reaches the data controller: on Ko-fi and PayPal I can see some data of those who donate, such as the name, the amount and the message, if there is one.',
         'If you install the app from Google Play, Google handles the installation data under its own rules: see [Google\'s privacy policy](google).'
       ]],
       ['Who is responsible and what you can ask', [
@@ -87,7 +89,8 @@ exports.TEXTS = {
         'Circa una volta a settimana l\'app chiede al sito il numero dell\'ultima versione, per aggiornarsi. Non viene inviato nulla su di te o sui tuoi documenti.'
       ]],
       ['Donazioni e Google Play', [
-        'Le donazioni sono facoltative e avvengono sul sito di PayPal, con le sue regole: vedi la [privacy di PayPal](paypal).',
+        'Le donazioni sono facoltative. Chi fa una donazione la fa su Ko-fi, che la incassa tramite PayPal o carta. Ko-fi e PayPal ne trattano i dati per conto proprio, secondo le loro informative: vedi le pagine privacy di [Ko-fi](kofi) e di [PayPal](paypal).',
+        'Il sito non riceve dati del pagamento, ma la donazione arriva al titolare: su Ko-fi e PayPal posso vedere alcuni dati di chi dona, come il nome, l\'importo e il messaggio, se c\'è.',
         'Se installi l\'app da Google Play, i dati dell\'installazione sono gestiti da Google con le sue regole: vedi la [privacy di Google](google).'
       ]],
       ['Chi risponde e cosa puoi chiedere', [
@@ -127,7 +130,8 @@ exports.TEXTS = {
         'Aproximadamente una vez por semana la aplicación pide al sitio el número de la última versión, para actualizarse. No se envía nada sobre ti ni sobre tus documentos.'
       ]],
       ['Donaciones y Google Play', [
-        'Las donaciones son opcionales y se realizan en el sitio de PayPal, con sus propias reglas: consulta la [privacidad de PayPal](paypal).',
+        'Las donaciones son opcionales. Quien dona lo hace en Ko-fi, que cobra la donación mediante PayPal o tarjeta. Ko-fi y PayPal tratan sus datos por cuenta propia, según sus propias políticas: consulta las políticas de privacidad de [Ko-fi](kofi) y de [PayPal](paypal).',
+        'El sitio no recibe datos del pago, pero la donación llega al responsable: en Ko-fi y PayPal puedo ver algunos datos de quien dona, como el nombre, el importe y el mensaje, si lo hay.',
         'Si instalas la aplicación desde Google Play, Google gestiona los datos de la instalación con sus propias reglas: consulta la [privacidad de Google](google).'
       ]],
       ['Quién es el responsable y qué puedes pedir', [
@@ -167,7 +171,8 @@ exports.TEXTS = {
         'Environ une fois par semaine, l\'application demande au site le numéro de la dernière version, pour se mettre à jour. Rien n\'est envoyé sur vous ni sur vos documents.'
       ]],
       ['Dons et Google Play', [
-        'Les dons sont facultatifs et se font sur le site de PayPal, selon ses propres règles : voir la [politique de confidentialité de PayPal](paypal).',
+        'Les dons sont facultatifs. Ils se font sur Ko-fi, qui les encaisse par PayPal ou par carte. Ko-fi et PayPal traitent les données des donateurs pour leur propre compte, selon leurs propres règles : voir les politiques de confidentialité de [Ko-fi](kofi) et de [PayPal](paypal).',
+        'Le site ne reçoit aucune donnée de paiement, mais le don parvient au responsable du traitement : sur Ko-fi et PayPal, je peux voir certaines données des donateurs, comme le nom, le montant et le message, s\'il y en a un.',
         'Si vous installez l\'application depuis Google Play, Google traite les données d\'installation selon ses propres règles : voir les [règles de confidentialité de Google](google).'
       ]],
       ['Qui est responsable et ce que vous pouvez demander', [
@@ -207,7 +212,8 @@ exports.TEXTS = {
         'Etwa einmal pro Woche fragt die App die Website nach der Nummer der neuesten Version, um sich zu aktualisieren. Über Sie oder Ihre Dokumente wird dabei nichts gesendet.'
       ]],
       ['Spenden und Google Play', [
-        'Spenden sind freiwillig und erfolgen auf der Website von PayPal nach deren Regeln: siehe die [Datenschutzerklärung von PayPal](paypal).',
+        'Spenden sind freiwillig. Sie erfolgen auf Ko-fi, das sie über PayPal oder per Karte einzieht. Ko-fi und PayPal verarbeiten die Daten der Spender in eigener Verantwortung nach ihren eigenen Regeln: siehe die Datenschutzerklärungen von [Ko-fi](kofi) und [PayPal](paypal).',
+        'Die Website erhält keine Zahlungsdaten, aber die Spende geht an den Verantwortlichen: Auf Ko-fi und PayPal kann ich einige Daten der Spender sehen, etwa den Namen, den Betrag und die Nachricht, falls vorhanden.',
         'Wenn Sie die App über Google Play installieren, verarbeitet Google die Installationsdaten nach eigenen Regeln: siehe die [Datenschutzerklärung von Google](google).'
       ]],
       ['Wer verantwortlich ist und was Sie verlangen können', [
@@ -247,7 +253,8 @@ exports.TEXTS = {
         '应用大约每周向网站查询一次最新版本号，以便自行更新。不会发送任何有关您或您文档的信息。'
       ]],
       ['捐赠与 Google Play', [
-        '捐赠完全自愿，在 PayPal 网站上进行，并适用其规则：请参阅 [PayPal 的隐私政策](paypal)。',
+        '捐赠完全自愿。捐赠在 Ko-fi 上进行，由其通过 PayPal 或银行卡收款。Ko-fi 和 PayPal 依据各自的政策自行处理捐赠者的数据：请参阅 [Ko-fi](kofi) 和 [PayPal](paypal) 的隐私政策。',
+        '本网站不会收到任何付款数据，但捐赠会到达数据控制者：我可以在 Ko-fi 和 PayPal 上看到捐赠者的部分数据，例如姓名、金额和留言（如有）。',
         '如果您从 Google Play 安装本应用，安装数据由 Google 按其规则处理：请参阅 [Google 的隐私政策](google)。'
       ]],
       ['负责人与您的权利', [
